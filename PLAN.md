@@ -97,8 +97,9 @@ Portfolio/
 
 ## Open items
 
-- Hobbies page: user drops surf/running photos into `assets/img/hobby-*.jpg`
-  and provides Strava profile URL + race PRs to fill the stat slots
+- Hobbies page: surf photos are in (assets/img/hobby-surf-1..3.jpg); still open:
+  running photos (assets/img/hobby-run-1..2.jpg) and Strava profile URL + race
+  PRs for the stat slots
 - Fill the 6 project detail pages with actual details, figures and pictures
 - Portrait photo for the hero (currently pure typography)
 - Set `enabled: false` in `assets/js/feedback-config.js` before sharing the
