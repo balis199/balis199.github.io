@@ -80,7 +80,11 @@ Portfolio/
 - Dark/light theme toggle persisted in localStorage
 - Filterable project grid (filter by topic)
 - Card hover effects; whole card links to the project detail page
-- Hero signature element: animated canvas gradient + typing tagline
+- Hero signature element: animated canvas gradient as full-page background
+  + typing tagline
+- Per-card SVG hover animations (thumbnails are inline SVG so CSS can reach
+  them): drone rotates, surfer rides down the wave, ball spins, BMX dot rides
+  the arc, ML neurons fire left to right, ABM squares swap state
 - Feedback mode: single switch in `assets/js/feedback-config.js`; click or
   right-click elements to annotate; entries push to `feedback/pending.json`
   (Contents API, token stored in localStorage only) or a prefilled issue

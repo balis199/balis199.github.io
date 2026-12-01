@@ -31,10 +31,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -161,8 +161,10 @@ body {
   padding: 3rem 0;
 }
 
+/* Hero canvas is fixed full-viewport, so the gradient is the background of
+   the whole landing page, not just the hero section */
 #hero-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -301,6 +303,89 @@ body {
 }
 
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-thumb svg { width: 100%; height: 100%; display: block; }
+
+/* --- Per-card hover animations on the inline SVG thumbnails ---
+   All of these are killed by the global prefers-reduced-motion rule at the
+   bottom of this file, so they only run when motion is allowed. */
+.uav-drone {
+  transform-box: view-box;
+  transform-origin: 400px 225px;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .uav-drone { transform: rotate(16deg); }
+
+.card:hover .surf-rider { animation: surf-ride 1.6s ease-in-out forwards; }
+
+@keyframes surf-ride {
+  from { transform: translate(0, 0); }
+  to { transform: translate(90px, 55px); }
+}
+
+.tennis-ball {
+  transform-box: view-box;
+  transform-origin: 400px 225px;
+}
+
+.card:hover .tennis-ball { animation: ball-spin 0.9s ease-in-out forwards; }
+
+@keyframes ball-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bmx-dot {
+  offset-path: path("M 200 320 Q 400 60 600 320");
+  offset-distance: 50%;
+  offset-rotate: 0deg;
+}
+
+.card:hover .bmx-dot { animation: bmx-ride 1.4s ease-in-out forwards; }
+
+@keyframes bmx-ride {
+  from { offset-distance: 0%; }
+  to { offset-distance: 50%; }
+}
+
+.card:hover .n-in { animation: node-glow 0.45s ease both; }
+
+.card:hover .edge-in { animation: edge-glow 0.45s ease 0.25s both; }
+
+.card:hover .n-hid { animation: node-glow 0.45s ease 0.55s both; }
+
+.card:hover .edge-out { animation: edge-glow 0.45s ease 0.8s both; }
+
+.card:hover .n-out { animation: node-glow 0.45s ease 1.05s both; }
+
+@keyframes node-glow {
+  0% { fill: #8b5cf6; stroke: #8b5cf6; filter: none; }
+  45% { fill: #ffffff; stroke: #ffffff; filter: drop-shadow(0 0 8px #ffffff); }
+  100% { fill: #8b5cf6; stroke: #8b5cf6; filter: none; }
+}
+
+@keyframes edge-glow {
+  0% { stroke: #8b5cf6; stroke-width: 2; filter: none; }
+  45% { stroke: #ffffff; stroke-width: 4.5; filter: drop-shadow(0 0 6px #ffffff); }
+  100% { stroke: #8b5cf6; stroke-width: 2; filter: none; }
+}
+
+.card:hover .sq-a { animation: sq-swap-a 1.2s ease-in-out both; }
+
+.card:hover .sq-b { animation: sq-swap-b 1.2s ease-in-out both; }
+
+@keyframes sq-swap-a {
+  0% { transform: translate(0, 0); fill: #ff5c5c; }
+  50% { fill: #ccff00; }
+  100% { transform: translate(50px, 50px); fill: #ff5c5c; }
+}
+
+@keyframes sq-swap-b {
+  0% { transform: translate(0, 0); fill: #ff5c5c; }
+  50% { fill: #ccff00; }
+  100% { transform: translate(-50px, -50px); fill: #ff5c5c; }
+}
 
 .card-body {
   padding: 1.1rem 1.2rem 1.2rem;

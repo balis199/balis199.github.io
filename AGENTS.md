@@ -41,10 +41,12 @@ repo and does not apply here.
 - Narrative angle: sport science + data science (surfing thesis, BMX and
   tennis internships, surf coach, AI/automation at FORWARD.one). Landing hero
   is a big typographic statement.
-- Project cards: thumbnail, title, one-paragraph description, tech tags,
-  links (GitHub/demo/report). The whole card links to its `project-<slug>.html`
-  detail page (stretched `.card-link`); scaffold the detail page first, fill it
-  with details and pictures later.
+- Project cards: inline SVG thumbnail (the SVG lives in the card markup so CSS
+  hover animations can reach its elements; the standalone file in
+  `assets/img/` is kept for the detail-page background), title, one-paragraph
+  description, tech tags, links (GitHub/demo/report). The whole card links to
+  its `project-<slug>.html` detail page (stretched `.card-link`); scaffold the
+  detail page first, fill it with details and pictures later.
 - Keep personal contact details (phone, address) off the site; email, GitHub,
   LinkedIn only (LinkedIn: `https://www.linkedin.com/in/mark-schuddeboom/`).
 
