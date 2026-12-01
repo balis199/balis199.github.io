@@ -24,6 +24,8 @@ Portfolio/
 ├── projects.html         filterable grid of 6 project cards, each links to its detail page
 ├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm)
 ├── about.html            bio, experience timeline, education, skills
+├── hobbies.html          surfing/coaching + running: photo slots (assets/img/hobby-*.jpg),
+│                         Strava stat slots (values filled from Strava)
 ├── contact.html          email, GitHub, LinkedIn
 ├── sw.js                 service worker: network-first, deploys show on next load (no cache wait)
 ├── assets/
@@ -95,6 +97,8 @@ Portfolio/
 
 ## Open items
 
+- Hobbies page: user drops surf/running photos into `assets/img/hobby-*.jpg`
+  and provides Strava profile URL + race PRs to fill the stat slots
 - Fill the 6 project detail pages with actual details, figures and pictures
 - Portrait photo for the hero (currently pure typography)
 - Set `enabled: false` in `assets/js/feedback-config.js` before sharing the

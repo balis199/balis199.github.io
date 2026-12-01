@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Hobbies | Mark Schuddeboom</title>
+  <meta name="description" content="Hobbies of Mark Schuddeboom: surfing and coaching in Scheveningen, Zandvoort and the Rif010 wavepool in Rotterdam, and running with marathon times tracked on Strava.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav" id="nav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="projects.html">Projects</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="hobbies.html">Hobbies</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+      <div class="socials">
+        <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <h1 class="giant reveal">Hobbies</h1>
+      <p class="reveal">Sport is where my data enthusiasm comes from: surfing and running, and coaching surfers with video analysis.</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">01</span>Surfing &amp; coaching</h2>
+      <div class="bio reveal">
+        <p>I have been surfing since I was a kid and an <strong>independent surf coach since 2020</strong>, in Scheveningen, Zandvoort and the <strong>Rif010 wavepool in Rotterdam</strong>. I also ran a surfschool in Scheveningen in 2021, coach at Surfana, and judge contests (ISA online judging course).</p>
+        <p>My coaching is analytical: I film sessions and use <strong>video analysis</strong> to break down turns and give concrete feedback. That is also what pulled me into Human Movement Sciences, and eventually into 3D motion capture (see <a href="project-surf.html">my bachelor thesis</a>).</p>
+      </div>
+      <!-- Photos: drop files as assets/img/hobby-surf-1.jpg, hobby-surf-2.jpg, hobby-surf-3.jpg -->
+      <div class="photo-grid">
+        <figure class="photo reveal">
+          <img src="assets/img/hobby-surf-1.jpg" alt="Surfing" loading="lazy"
+               onerror="this.closest('figure').classList.add('empty'); this.remove();">
+          <figcaption>hobby-surf-1.jpg</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="assets/img/hobby-surf-2.jpg" alt="Surf coaching" loading="lazy"
+               onerror="this.closest('figure').classList.add('empty'); this.remove();">
+          <figcaption>hobby-surf-2.jpg</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="assets/img/hobby-surf-3.jpg" alt="Wavepool session" loading="lazy"
+               onerror="this.closest('figure').classList.add('empty'); this.remove();">
+          <figcaption>hobby-surf-3.jpg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">02</span>Running</h2>
+      <div class="bio reveal">
+        <p>Running is my other sport: I race <strong>marathons</strong> and track every run on <strong>Strava</strong>, because the data side of it (pace, heart rate, weekly volume) is exactly the kind of thing I like analyzing. The stats below are filled in from Strava.</p>
+      </div>
+      <!-- Stats: fill values from Strava; link the Strava profile (set href) -->
+      <div class="stat-grid">
+        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Marathon PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Half marathon PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">10K PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Marathons run</div></div>
+      </div>
+      <p class="more-link reveal"><a href="https://www.strava.com" target="_blank" rel="noopener" id="strava-link">Strava profile -&gt;</a></p>
+      <div class="photo-grid">
+        <figure class="photo reveal">
+          <img src="assets/img/hobby-run-1.jpg" alt="Running" loading="lazy"
+               onerror="this.closest('figure').classList.add('empty'); this.remove();">
+          <figcaption>hobby-run-1.jpg</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="assets/img/hobby-run-2.jpg" alt="Race day" loading="lazy"
+               onerror="this.closest('figure').classList.add('empty'); this.remove();">
+          <figcaption>hobby-run-2.jpg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>MS. | made with Mistral Vibe</span>
+      <span><a href="https://github.com/balis199/balis199.github.io" target="_blank" rel="noopener">source</a> | <span id="year"></span></span>
+    </footer>
+  </main>
+
+  <script src="assets/js/feedback-config.js"></script>
+  <script src="assets/js/feedback.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

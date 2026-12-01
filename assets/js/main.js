@@ -62,7 +62,7 @@ if (taglineEl) {
   const phrases = [
     "MSc Data Science student.",
     "AI/automation engineer.",
-    "sport scientist by training.",
+    "sport scientist and enthusiast.",
     "3D motion analyst.",
     "surf coach.",
   ];

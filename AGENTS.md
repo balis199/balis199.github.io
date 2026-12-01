@@ -8,8 +8,9 @@ repo and does not apply here.
 
 - Vanilla HTML/CSS/JS only. No build step, no frameworks, no npm.
 - Multi-page site with a fixed left navigation sidebar: `index.html` (landing),
-  `projects.html`, `about.html`, `contact.html`, plus one detail page per
-  project (`project-<slug>.html`, linked from the project cards).
+  `projects.html`, `about.html`, `hobbies.html`, `contact.html`, plus one
+  detail page per project (`project-<slug>.html`, linked from the project
+  cards). The nav list lives in the duplicated sidebar of every page.
 - Shared layout on every page: the `<aside>` sidebar markup is duplicated in
   each HTML file, keep it identical, and load the scripts at the end of
   `<body>` in this order: `assets/js/feedback-config.js`,

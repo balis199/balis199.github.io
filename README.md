@@ -15,6 +15,8 @@ toggle (persisted in localStorage).
 ├── project-*.html        one detail page per project (project-uav, -surf, -knltb, -bmx, -aml, -abm),
 │                         scaffolded with summary + thumbnail, to be filled with details and pictures
 ├── about.html            bio, experience timeline, education, skills
+├── hobbies.html          surfing/coaching + running, with photo slots (assets/img/hobby-*.jpg)
+│                         that show a placeholder until real photos are dropped in
 ├── contact.html          email, GitHub, LinkedIn
 ├── sw.js                 service worker: network-first for same-origin GETs, so a push shows up
 │                         on the next load instead of after the Pages cache (max-age=600) expires

@@ -513,13 +513,98 @@ body {
 
 .contact-value.nowrap { white-space: nowrap; }
 
-/* Project detail pages */
-.project-hero-img {
-  display: block;
-  width: 100%;
+/* Project detail pages: the project graphic sits desaturated behind the text */
+.project-section { position: relative; overflow: hidden; border-radius: var(--radius); }
+
+.project-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  filter: grayscale(0.75) contrast(1.05);
+  pointer-events: none;
+}
+
+.project-section > *:not(.project-bg) { position: relative; z-index: 1; }
+
+/* Hobbies page */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  margin-bottom: 1.6rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-hover));
+}
+
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .photo figcaption { background: rgba(255, 255, 255, 0.75); }
+
+.photo.empty::after {
+  content: "drop photo here";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-value[data-slot] { color: var(--muted); }
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 0.3rem;
 }
 
 .contact-note { color: var(--muted); max-width: 60ch; margin-top: 1.6rem; }

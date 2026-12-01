@@ -24,6 +24,7 @@
       <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link" href="projects.html">Projects</a>
       <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="hobbies.html">Hobbies</a>
       <a class="nav-link" href="contact.html">Contact</a>
     </nav>
     <div class="sidebar-bottom">
@@ -50,8 +51,8 @@
       </div>
     </header>
 
-    <section class="section">
-      <img class="project-hero-img reveal" src="assets/img/uav.svg" alt="">
+    <section class="section project-section">
+      <div class="project-bg" style="background-image: url('assets/img/uav.svg')" aria-hidden="true"></div>
       <div class="bio reveal">
         <p>The project explores uncertainty-aware multimodal fusion for detecting UAVs in adverse and out-of-distribution conditions. The current focus is on combining RGB, radar, lidar and sound, moving beyond the earlier RGB-Thermal setup.</p>
         <p>On the data side I built the full pipeline for the Anti-UAV dataset: videos cut into per-frame PNGs, a SQLite index mapping every frame to its ground-truth box, drone-presence flag and adverse-condition tags, and a PyTorch Dataset yielding aligned frame pairs. On the model side there are first experiments with YOLOv5 and UNet feature extraction; the fusion model, training loop and evaluation are the next steps.</p>
