@@ -639,6 +639,26 @@ body {
 
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* One continuous frame: the surf photos sit edge to edge in a single bordered
+   strip, no gaps and no captions */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 21 / 7;
+  background: var(--bg-elevated);
+}
+
+.photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 640px) {
+  .photo-strip { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .photo-strip img { aspect-ratio: 4 / 3; }
+}
+
 .photo figcaption {
   position: absolute;
   left: 0;

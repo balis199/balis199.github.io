@@ -87,8 +87,8 @@ Portfolio/
   + typing tagline
 - Per-card SVG hover animations (thumbnails are inline SVG so CSS can reach
   them): drone rotates, surfer rides down-left along the wave, ball spins,
-  BMX dot rides the full arc from takeoff, ML neurons fire left to right,
-  ABM agents all hop one cell per time step (two land in conflict)
+  BMX bike flips 180deg at the top of the arc, ML neurons fire left to
+  right, ABM agents all hop one cell per time step (two land in conflict)
 - Feedback mode: single switch in `assets/js/feedback-config.js`; click or
   right-click elements to annotate; entries push to `feedback/pending.json`
   (Contents API, token stored in localStorage only) or a prefilled issue
@@ -105,10 +105,10 @@ Portfolio/
 
 ## Open items
 
-- Hobbies page: surf photos in with captions (Morocco / Indo / Snap), Strava
-  profile linked (strava.com/athletes/113331667), stat slots auto-filled from
-  the Strava API via the strava-stats workflow (needs the 3 repo secrets set,
-  see README); still open: running photos (assets/img/hobby-run-1..2.jpg)
+- Hobbies page: surf photos in as one continuous frame, Strava profile linked
+  (strava.com/athletes/113331667), stat slots auto-filled from the Strava API
+  via the strava-stats workflow (secrets set, see README); still open:
+  running photos (assets/img/hobby-run-1..2.jpg)
 - Fill the 6 project detail pages with actual details, figures and pictures
 - Portrait photo for the hero (currently pure typography)
 - Set `enabled: false` in `assets/js/feedback-config.js` before sharing the
