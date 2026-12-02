@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -30,6 +31,16 @@ DISTANCES = {
 }
 
 
+def api_call(req: urllib.request.Request) -> dict | list:
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        print(f"HTTP {e.code} from {req.full_url}: {body}", file=sys.stderr)
+        raise
+
+
 def get_access_token() -> str:
     payload = urllib.parse.urlencode(
         {
@@ -40,8 +51,7 @@ def get_access_token() -> str:
         }
     ).encode()
     req = urllib.request.Request(TOKEN_URL, data=payload)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)["access_token"]
+    return api_call(req)["access_token"]
 
 
 def get_activities(token: str) -> list[dict]:
@@ -49,8 +59,7 @@ def get_activities(token: str) -> list[dict]:
     for page in range(1, MAX_PAGES + 1):
         url = f"{ACTIVITIES_URL}?page={page}&per_page=200"
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            batch = json.load(r)
+        batch = api_call(req)
         if not batch:
             break
         activities.extend(batch)
