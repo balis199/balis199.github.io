@@ -94,8 +94,11 @@ slots keep their `...` placeholder.
 
 One-time setup (never paste the secrets into chat or commit them):
 
-1. Create an API app at <https://www.strava.com/settings/api> with
-   Authorization Callback Domain `localhost`.
+1. Create an API app at <https://www.strava.com/settings/api>:
+   Application Name e.g. "Portfolio stats", Website `https://balis199.github.io`,
+   Authorization Callback Domain `localhost` (only used once, locally, to
+   receive the authorization code; the refresh token then lives in repo
+   secrets and all API calls happen server-side in Actions).
 2. Authorize it once in a browser:
    `https://www.strava.com/oauth/authorize?client_id=<id>&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read_all`
    and copy the `code` from the redirect URL.
