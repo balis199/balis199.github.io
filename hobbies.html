@@ -74,13 +74,15 @@
       <div class="bio reveal">
         <p>Running is my other sport: I race <strong>marathons</strong> and track every run on <strong>Strava</strong>, because the data side of it (pace, heart rate, weekly volume) is exactly the kind of thing I like analyzing. The stats below are filled in from Strava.</p>
       </div>
-      <!-- Stats: fill values from Strava; link the Strava profile (set href) -->
+      <!-- Stats: filled from assets/data/strava.json by main.js; that file is
+           refreshed by the strava-stats GitHub Actions workflow -->
       <div class="stat-grid">
-        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Marathon PR</div></div>
-        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Half marathon PR</div></div>
-        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">10K PR</div></div>
-        <div class="stat reveal"><div class="stat-value" data-slot>...</div><div class="stat-label">Marathons run</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot="marathon-pr">...</div><div class="stat-label">Marathon PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot="half-pr">...</div><div class="stat-label">Half marathon PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot="10k-pr">...</div><div class="stat-label">10K PR</div></div>
+        <div class="stat reveal"><div class="stat-value" data-slot="marathons">...</div><div class="stat-label">Marathons run</div></div>
       </div>
+      <p class="muted reveal" style="margin-top:0.8rem">Pulled live from the Strava API (best times over standard race distances), last updated <span id="strava-updated">...</span>.</p>
       <p class="more-link reveal"><a href="https://www.strava.com/athletes/113331667" target="_blank" rel="noopener" id="strava-link">Strava profile -&gt;</a></p>
       <div class="photo-grid">
         <figure class="photo reveal">

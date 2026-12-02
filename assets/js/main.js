@@ -155,6 +155,34 @@ if (filterButtons.length > 0) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+// Strava stats on hobbies.html: assets/data/strava.json is refreshed by the
+// strava-stats workflow from the Strava API. Slots keep their "..."
+// placeholder if the file is missing or the fetch fails.
+const slotEls = document.querySelectorAll("[data-slot]");
+if (slotEls.length > 0) {
+  fetch("assets/data/strava.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      const map = {
+        "marathon-pr": data.marathon_pr,
+        "half-pr": data.half_pr,
+        "10k-pr": data["10k_pr"],
+        "marathons": data.marathons,
+      };
+      slotEls.forEach((el) => {
+        const v = map[el.dataset.slot];
+        if (v !== undefined && v !== null) {
+          el.textContent = String(v);
+          el.removeAttribute("data-slot");
+        }
+      });
+      const updated = document.getElementById("strava-updated");
+      if (updated && data.updated) updated.textContent = data.updated;
+    })
+    .catch(() => {});
+}
+
 // Service worker: network-first so deploys show up immediately instead of
 // waiting out the Pages cache (max-age=600). Registered from main.js; the
 // worker itself lives at sw.js in the repo root for full scope.

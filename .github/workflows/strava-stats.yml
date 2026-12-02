@@ -1,0 +1,39 @@
+name: Refresh Strava stats
+
+# Pulls Mark's run activities from the Strava API and commits the computed
+# stats to assets/data/strava.json, which hobbies.html loads at runtime.
+# Credentials live in repo secrets (STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET,
+# STRAVA_REFRESH_TOKEN) and are never committed. See README.md for setup.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Strava stats
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: python scripts/strava_stats.py assets/data/strava.json
+
+      - name: Commit updated stats if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/data/strava.json
+          git diff --cached --quiet || git commit -m "Refresh Strava stats [skip ci]"
+          git push

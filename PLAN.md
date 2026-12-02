@@ -28,6 +28,9 @@ Portfolio/
 │                         Strava stat slots (values filled from Strava)
 ├── contact.html          email, GitHub, LinkedIn
 ├── sw.js                 service worker: network-first, deploys show on next load (no cache wait)
+├── scripts/strava_stats.py + .github/workflows/strava-stats.yml
+│                         weekly Actions job: Strava API -> assets/data/strava.json (race PR slots)
+├── assets/data/strava.json   stats file loaded by hobbies.html at runtime
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties), dark/light themes, responsive
 │   ├── js/feedback-config.js single on/off switch for the feedback system
@@ -103,8 +106,9 @@ Portfolio/
 ## Open items
 
 - Hobbies page: surf photos in with captions (Morocco / Indo / Snap), Strava
-  profile linked (strava.com/athletes/113331667); still open: running photos
-  (assets/img/hobby-run-1..2.jpg) and race PRs for the stat slots
+  profile linked (strava.com/athletes/113331667), stat slots auto-filled from
+  the Strava API via the strava-stats workflow (needs the 3 repo secrets set,
+  see README); still open: running photos (assets/img/hobby-run-1..2.jpg)
 - Fill the 6 project detail pages with actual details, figures and pictures
 - Portrait photo for the hero (currently pure typography)
 - Set `enabled: false` in `assets/js/feedback-config.js` before sharing the

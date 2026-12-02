@@ -20,6 +20,9 @@ toggle (persisted in localStorage).
 ├── contact.html          email, GitHub, LinkedIn
 ├── sw.js                 service worker: network-first for same-origin GETs, so a push shows up
 │                         on the next load instead of after the Pages cache (max-age=600) expires
+├── scripts/strava_stats.py  pulls run stats from the Strava API, writes assets/data/strava.json
+├── .github/workflows/strava-stats.yml  runs it weekly + on demand, commits the JSON
+├── assets/data/strava.json  the stats file hobbies.html loads (created by the workflow)
 ├── feedback/             collected feedback (pending.json pushed by feedback mode, manual exports)
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties) + all component styles
@@ -76,6 +79,32 @@ Entries can then be pushed somewhere checkable, no copy/download needed:
 Either way the collected feedback is then visible in this repo
 (`feedback/pending.json`, saved exports, or issues labeled `feedback`) and
 becomes the input for the next iteration.
+
+## Strava stats on hobbies.html
+
+The running stat slots are filled at page load from `assets/data/strava.json`.
+That file is produced by the `Refresh Strava stats` workflow
+(`.github/workflows/strava-stats.yml`, weekly + manual dispatch), which runs
+`scripts/strava_stats.py`: it exchanges a refresh token for an access token,
+page through `/athlete/activities`, and computes best times over standard
+race distances (marathon 42.0-42.4 km, half 21.0-21.2 km, 10K 9.9-10.1 km)
+plus the marathon count. The API has no personal-records endpoint, so these
+are best times from the logged activity history. If the file is missing the
+slots keep their `...` placeholder.
+
+One-time setup (never paste the secrets into chat or commit them):
+
+1. Create an API app at <https://www.strava.com/settings/api> with
+   Authorization Callback Domain `localhost`.
+2. Authorize it once in a browser:
+   `https://www.strava.com/oauth/authorize?client_id=<id>&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read_all`
+   and copy the `code` from the redirect URL.
+3. Exchange the code for tokens:
+   `curl -X POST https://www.strava.com/oauth/token -d client_id=<id> -d client_secret=<secret> -d code=<code> -d grant_type=authorization_code`
+4. Store the credentials as repo secrets (run these yourself):
+   `gh secret set STRAVA_CLIENT_ID --repo balis199/balis199.github.io`,
+   same for `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN`.
+5. Run the workflow once from the Actions tab (or `gh workflow run strava-stats.yml`).
 
 ## Preview locally
 

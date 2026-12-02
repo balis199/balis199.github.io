@@ -1,0 +1,94 @@
+"""Fetch running stats from the Strava API and write them as JSON for the site.
+
+Run by .github/workflows/strava-stats.yml (weekly + manual). Credentials come
+from GitHub repo secrets via environment variables and are never written to
+the repo. Stdlib only, so the workflow needs no pip install.
+
+Note: the Strava API v3 has no personal-records endpoint, so "PRs" here are
+computed as the best times over standard race distances from the activity
+history (races are logged as activities at those distances).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+TOKEN_URL = "https://www.strava.com/oauth/token"
+ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities"
+MAX_PAGES = 50  # 50 * 200 = 10k activities, well within the daily read limit
+
+# name -> (min meters, max meters, json key)
+DISTANCES = {
+    "marathon": (42000, 42400, "marathon_pr"),
+    "half": (21000, 21200, "half_pr"),
+    "10k": (9900, 10100, "10k_pr"),
+}
+
+
+def get_access_token() -> str:
+    payload = urllib.parse.urlencode(
+        {
+            "client_id": os.environ["STRAVA_CLIENT_ID"],
+            "client_secret": os.environ["STRAVA_CLIENT_SECRET"],
+            "refresh_token": os.environ["STRAVA_REFRESH_TOKEN"],
+            "grant_type": "refresh_token",
+        }
+    ).encode()
+    req = urllib.request.Request(TOKEN_URL, data=payload)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["access_token"]
+
+
+def get_activities(token: str) -> list[dict]:
+    activities: list[dict] = []
+    for page in range(1, MAX_PAGES + 1):
+        url = f"{ACTIVITIES_URL}?page={page}&per_page=200"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            batch = json.load(r)
+        if not batch:
+            break
+        activities.extend(batch)
+    return activities
+
+
+def fmt_time(seconds: float) -> str:
+    seconds = int(seconds)
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+
+def compute_stats(activities: list[dict]) -> dict:
+    runs = [a for a in activities if a.get("type") == "Run"]
+    stats: dict = {}
+    for lo, hi, key in DISTANCES.values():
+        efforts = [a for a in runs if lo <= a.get("distance", 0) <= hi]
+        stats[key] = fmt_time(min(a["moving_time"] for a in efforts)) if efforts else None
+    lo, hi, _ = DISTANCES["marathon"]
+    stats["marathons"] = sum(1 for a in runs if lo <= a.get("distance", 0) <= hi)
+    return stats
+
+
+def main() -> None:
+    out_path = sys.argv[1] if len(sys.argv) > 1 else "assets/data/strava.json"
+    activities = get_activities(get_access_token())
+    stats = compute_stats(activities)
+    stats["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    stats["source"] = "Strava API v3, best times over standard race distances"
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2)
+        f.write("\n")
+    runs = sum(1 for a in activities if a.get("type") == "Run")
+    print(f"{len(activities)} activities fetched, {runs} runs")
+    print(json.dumps(stats, indent=2))
+
+
+if __name__ == "__main__":
+    main()
