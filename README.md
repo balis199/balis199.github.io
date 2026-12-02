@@ -99,9 +99,13 @@ One-time setup (never paste the secrets into chat or commit them):
    Authorization Callback Domain `localhost` (only used once, locally, to
    receive the authorization code; the refresh token then lives in repo
    secrets and all API calls happen server-side in Actions).
-2. Authorize it once in a browser:
+2. Authorize it once in a browser (the `activity:read_all` scope is required,
+   otherwise `/athlete/activities` returns 401):
    `https://www.strava.com/oauth/authorize?client_id=<id>&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read_all`
-   and copy the `code` from the redirect URL.
+   After approving, the browser redirects to `http://localhost/?code=...` and
+   the page itself shows a connection error because nothing listens on
+   localhost. That is expected: just copy the `code` parameter from the
+   address bar.
 3. Exchange the code for tokens:
    `curl -X POST https://www.strava.com/oauth/token -d client_id=<id> -d client_secret=<secret> -d code=<code> -d grant_type=authorization_code`
 4. Store the credentials as repo secrets (run these yourself):
