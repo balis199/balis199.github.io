@@ -149,6 +149,20 @@ body {
 
 .muted { color: var(--muted); }
 
+.wip {
+  font-family: var(--font-mono);
+  font-size: 0.22em;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.5em 1em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 /* Hero */
 .hero {
   position: relative;
@@ -321,7 +335,7 @@ body {
 
 @keyframes surf-ride {
   from { transform: translate(0, 0); }
-  to { transform: translate(90px, 55px); }
+  to { transform: translate(-90px, 55px); }
 }
 
 .tennis-ball {
@@ -336,17 +350,15 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.bmx-dot {
+.card:hover .bmx-dot {
   offset-path: path("M 200 320 Q 400 60 600 320");
-  offset-distance: 50%;
   offset-rotate: 0deg;
+  animation: bmx-ride 1.4s ease-in-out forwards;
 }
-
-.card:hover .bmx-dot { animation: bmx-ride 1.4s ease-in-out forwards; }
 
 @keyframes bmx-ride {
   from { offset-distance: 0%; }
-  to { offset-distance: 50%; }
+  to { offset-distance: 100%; }
 }
 
 .card:hover .n-in { animation: node-glow 0.45s ease both; }
@@ -371,21 +383,22 @@ body {
   100% { stroke: #8b5cf6; stroke-width: 2; filter: none; }
 }
 
-.card:hover .sq-a { animation: sq-swap-a 1.2s ease-in-out both; }
+.card:hover .ag-1 { animation: ag-1 1.2s ease-in-out both; }
+.card:hover .ag-2 { animation: ag-2 1.2s ease-in-out both; }
+.card:hover .ag-3 { animation: ag-3 1.2s ease-in-out both; }
+.card:hover .ag-4 { animation: ag-4 1.2s ease-in-out both; }
+.card:hover .ag-5 { animation: ag-5 1.2s ease-in-out both; }
+.card:hover .ag-6 { animation: ag-6 1.2s ease-in-out both; }
+.card:hover .ag-7 { animation: ag-7 1.2s ease-in-out both; }
 
-.card:hover .sq-b { animation: sq-swap-b 1.2s ease-in-out both; }
-
-@keyframes sq-swap-a {
-  0% { transform: translate(0, 0); fill: #ff5c5c; }
-  50% { fill: #ccff00; }
-  100% { transform: translate(50px, 50px); fill: #ff5c5c; }
-}
-
-@keyframes sq-swap-b {
-  0% { transform: translate(0, 0); fill: #ff5c5c; }
-  50% { fill: #ccff00; }
-  100% { transform: translate(-50px, -50px); fill: #ff5c5c; }
-}
+/* one time step: every agent hops to a neighboring empty cell at once */
+@keyframes ag-1 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(0, -50px); } }
+@keyframes ag-2 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(0, -50px); } }
+@keyframes ag-3 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(-50px, 0); } 80% { fill: #ffffff; } }
+@keyframes ag-4 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(50px, 0); } }
+@keyframes ag-5 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(50px, 0); } }
+@keyframes ag-6 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(50px, 0); } 80% { fill: #ffffff; } }
+@keyframes ag-7 { 0%, 30% { transform: translate(0, 0); } 70%, 100% { transform: translate(-50px, 0); } }
 
 .card-body {
   padding: 1.1rem 1.2rem 1.2rem;
@@ -598,20 +611,17 @@ body {
 
 .contact-value.nowrap { white-space: nowrap; }
 
-/* Project detail pages: the project graphic sits desaturated behind the text */
-.project-section { position: relative; overflow: hidden; border-radius: var(--radius); }
-
+/* Project detail pages: the project graphic covers the whole page, faded behind the text */
 .project-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: -1;
   background-size: cover;
   background-position: center;
-  opacity: 0.16;
-  filter: grayscale(0.75) contrast(1.05);
+  opacity: 0.08;
+  filter: grayscale(0.85) contrast(1.05);
   pointer-events: none;
 }
-
-.project-section > *:not(.project-bg) { position: relative; z-index: 1; }
 
 /* Hobbies page */
 .photo-grid {
