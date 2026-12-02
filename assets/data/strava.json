@@ -1,8 +1,8 @@
 {
-  "marathon_pr": null,
-  "half_pr": "1:57:29",
+  "marathon_pr": "3:56:34",
+  "half_pr": "1:44:10",
   "10k_pr": "47:28",
-  "marathons": 0,
+  "marathons": 1,
   "updated": "2026-12-02",
   "source": "Strava API v3, best times over standard race distances"
 }
