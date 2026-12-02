@@ -331,11 +331,11 @@ body {
 
 .card:hover .uav-drone { transform: rotate(16deg); }
 
-.card:hover .surf-rider { animation: surf-ride 1.6s ease-in-out forwards; }
+.card:hover .surf-rider { animation: surf-ride 0.8s ease-in-out forwards; }
 
 @keyframes surf-ride {
   from { transform: translate(0, 0); }
-  to { transform: translate(-90px, 55px); }
+  to { transform: translate(-45px, 28px); }
 }
 
 .tennis-ball {
@@ -350,16 +350,13 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.card:hover .bmx-dot {
-  offset-path: path("M 200 320 Q 400 60 600 320");
-  offset-rotate: 0deg;
-  animation: bmx-ride 1.4s ease-in-out forwards;
+.bmx-bike {
+  transform-box: view-box;
+  transform-origin: 400px 186px;
+  transition: transform 0.7s ease;
 }
 
-@keyframes bmx-ride {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
+.card:hover .bmx-bike { transform: rotate(180deg); }
 
 .card:hover .n-in { animation: node-glow 0.45s ease both; }
 
