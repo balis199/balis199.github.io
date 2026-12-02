@@ -87,7 +87,7 @@ That file is produced by the `Refresh Strava stats` workflow
 (`.github/workflows/strava-stats.yml`, weekly + manual dispatch), which runs
 `scripts/strava_stats.py`: it exchanges a refresh token for an access token,
 page through `/athlete/activities`, and computes best times over standard
-race distances (marathon 42.0-42.4 km, half 21.0-21.2 km, 10K 9.9-10.1 km)
+race distances (marathon 41.5-43.0 km, half 20.5-21.6 km, 10K 9.7-10.3 km; the windows are generous because GPS distances drift around the official ones)
 plus the marathon count. The API has no personal-records endpoint, so these
 are best times from the logged activity history. If the file is missing the
 slots keep their `...` placeholder.

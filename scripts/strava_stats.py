@@ -23,11 +23,12 @@ TOKEN_URL = "https://www.strava.com/oauth/token"
 ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities"
 MAX_PAGES = 50  # 50 * 200 = 10k activities, well within the daily read limit
 
-# name -> (min meters, max meters, json key)
+# name -> (min meters, max meters, json key); windows are generous because
+# GPS-measured race distances drift around the official ones
 DISTANCES = {
-    "marathon": (42000, 42400, "marathon_pr"),
-    "half": (21000, 21200, "half_pr"),
-    "10k": (9900, 10100, "10k_pr"),
+    "marathon": (41500, 43000, "marathon_pr"),
+    "half": (20500, 21600, "half_pr"),
+    "10k": (9700, 10300, "10k_pr"),
 }
 
 
@@ -94,8 +95,13 @@ def main() -> None:
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
         f.write("\n")
-    runs = sum(1 for a in activities if a.get("type") == "Run")
-    print(f"{len(activities)} activities fetched, {runs} runs")
+    runs = [a for a in activities if a.get("type") == "Run"]
+    print(f"{len(activities)} activities fetched, {len(runs)} runs")
+    for a in sorted(runs, key=lambda a: a.get("distance", 0), reverse=True)[:5]:
+        print(
+            f"  longest run: {a.get('distance', 0) / 1000:.2f} km in "
+            f"{fmt_time(a.get('moving_time', 0))} ({a.get('name', '?')})"
+        )
     print(json.dumps(stats, indent=2))
 
 
