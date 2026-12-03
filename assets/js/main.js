@@ -31,6 +31,18 @@ nav.querySelectorAll(".nav-link").forEach((link) => {
   });
 });
 
+// Navbar: solidify on scroll
+const navbar = document.getElementById("navbar");
+const onScroll = () => {
+  if (window.scrollY > 40) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
 // Highlight the current page in the nav
 const current = location.pathname.split("/").pop() || "index.html";
 document.querySelectorAll(".nav-link").forEach((link) => {

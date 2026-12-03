@@ -7,12 +7,12 @@ repo and does not apply here.
 ## Stack and structure
 
 - Vanilla HTML/CSS/JS only. No build step, no frameworks, no npm.
-- Multi-page site with a fixed left navigation sidebar: `index.html` (landing),
+- Multi-page site with a fixed glassmorphism top navbar: `index.html` (landing),
   `projects.html`, `about.html`, `hobbies.html`, `contact.html`, plus one
   detail page per project (`project-<slug>.html`, linked from the project
-  cards). The nav list lives in the duplicated sidebar of every page.
-- Shared layout on every page: the `<aside>` sidebar markup is duplicated in
-  each HTML file, keep it identical, and load the scripts at the end of
+  cards). The navbar markup lives in the duplicated header of every page.
+- Shared layout on every page: the `<header class="navbar">` markup is duplicated
+  in each HTML file, keep it identical, and load the scripts at the end of
   `<body>` in this order: `assets/js/feedback-config.js`,
   `assets/js/feedback.js`, `assets/js/main.js`.
 - All styling in `assets/css/style.css`; behavior split over
@@ -25,7 +25,11 @@ repo and does not apply here.
   it network-first; bump the `CACHE` name in it when changing caching rules.
 - `feedback/` holds collected feedback: `pending.json` (pushed by feedback
   mode) and manual exports (`portfolio-feedback-YYYY-MM-DD.json`).
-- On mobile the left nav collapses into a top bar with a hamburger toggle.
+- On mobile the top navbar keeps the brand and hamburger; nav links collapse
+  into a dropdown panel, socials hide.
+- Sections and cards use semi-transparent backgrounds with backdrop blur
+  (glassmorphism horizontal bars), so the animated hero canvas shows through.
+- Nav links and section titles use inline SVG icons (stroke-based, currentColor).
 - Design tokens (colors, spacing, type scale) as CSS custom properties at the
   top of `style.css`. Dark theme is the default; light theme via
   `data-theme="light"` on `<html>`, persisted in localStorage.

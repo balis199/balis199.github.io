@@ -5,7 +5,9 @@ Personal portfolio of Mark Schuddeboom, served by GitHub Pages at
 `PLAN.md` tracks content and open items.
 
 Vanilla HTML/CSS/JS, no build step. Dark theme by default with a light theme
-toggle (persisted in localStorage).
+toggle (persisted in localStorage). Fixed glassmorphism top navbar (brand left,
+icon nav links right), sections and cards as semi-transparent horizontal bars
+with backdrop blur so the animated background shows through.
 
 ## Structure
 
@@ -36,8 +38,8 @@ toggle (persisted in localStorage).
 
 ## Editing content
 
-- Pages are plain HTML; the sidebar markup is duplicated in each page, so keep
-  it identical across the four files.
+- Pages are plain HTML; the top navbar markup is duplicated in each page, so keep
+  it identical across all files.
 - Projects live as `<article class="card project-card" data-categories="...">`
   in `projects.html`. Categories feed the filter buttons (`all`, `ml`,
   `sport`, `data`, `sim`). Each card links (whole card, via `.card-link`) to

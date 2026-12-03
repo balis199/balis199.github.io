@@ -13,29 +13,31 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
+  <header class="navbar" id="navbar">
+    <div class="navbar-left">
       <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav class="nav" id="nav">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="projects.html">Projects</a>
-      <a class="nav-link" href="about.html">About</a>
-      <a class="nav-link" href="hobbies.html">Hobbies</a>
-      <a class="nav-link" href="contact.html">Contact</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
-      <div class="socials">
-        <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
-        <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-        <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
+    <div class="navbar-right">
+      <nav><ul class="nav" id="nav">
+        <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
+        <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
+        <li><a class="nav-link" href="hobbies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Hobbies</a></li>
+        <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul></nav>
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+        <div class="socials">
+          <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+          <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
+        </div>
       </div>
     </div>
-  </aside>
+  </header>
 
   <main class="main">
     <header class="page-head">
@@ -44,7 +46,7 @@
     </header>
 
     <section class="section">
-      <h2 class="section-title reveal"><span class="section-index">01</span>Surfing, coaching &amp; judging</h2>
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0" opacity="0.5"/></svg><span class="section-index">01</span>Surfing, coaching &amp; judging</h2>
       <div class="bio reveal">
         <p>I have been surfing since I was 16 and an <strong>independent surf coach since 2020</strong>, in Scheveningen, Zandvoort and the <strong>Rif010 wavepool in Rotterdam</strong>. I also ran a surfschool in Scheveningen in 2021, coach at Surfana, and judge contests (ISA online judging course).</p>
         <p>My coaching is analytical: I film sessions and use <strong>video analysis</strong> to break down turns and give concrete feedback. That is also what pulled me into Human Movement Sciences, and eventually into 3D motion capture (see <a href="project-surf.html">my bachelor thesis</a>).</p>
@@ -59,7 +61,7 @@
     </section>
 
     <section class="section">
-      <h2 class="section-title reveal"><span class="section-index">02</span>Running</h2>
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="section-index">02</span>Running</h2>
       <div class="bio reveal">
         <p>Running is my other sport: I race <strong>half marathons</strong> (one marathon so far) and track every run on <strong>Strava</strong>, because the data side of it (pace, heart rate, weekly volume) is exactly the kind of thing I like analyzing. The stats below are pulled from Strava.</p>
       </div>
