@@ -711,17 +711,22 @@ body {
 
 .contact-value.nowrap { white-space: nowrap; }
 
-/* Project detail pages: the project graphic covers the whole page, faded behind the text */
+/* Project detail pages: the project graphic covers the whole section bar,
+   full width, faded behind the text */
+.project-section { position: relative; overflow: hidden; }
+
 .project-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.08;
+  opacity: 0.1;
   filter: grayscale(0.85) contrast(1.05);
   pointer-events: none;
 }
+
+.project-section > *:not(.project-bg) { position: relative; z-index: 1; }
 
 /* Hobbies page */
 .photo-grid {
