@@ -171,11 +171,17 @@ body {
 
 /* Main content: full width, offset for the fixed navbar */
 .main {
-  padding: calc(var(--navbar-h) + var(--space)) var(--space) var(--space);
+  padding: calc(var(--navbar-h) + var(--space)) 0 var(--space);
   min-height: 100vh;
 }
 
-.main > * { max-width: var(--max-w); margin-left: auto; margin-right: auto; }
+.main > * {
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space);
+  padding-right: var(--space);
+}
 
 .giant {
   font-size: clamp(3.2rem, 10vw, 8.5rem);
@@ -285,15 +291,38 @@ body {
 
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Sections: horizontal glass bars with see-through to the background */
-.section {
-  padding: 2.2rem 1.4rem;
-  margin: 1.2rem auto;
+/* Sections: full-width horizontal bars, alternating glass (see-through) and
+   more solid backgrounds. No rounded edges, edge to edge. Inner content is
+   constrained to max-w. */
+.main > .section {
+  max-width: none;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 1.2rem 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
   background: var(--bg-glass);
   backdrop-filter: blur(var(--blur)) saturate(1.3);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(1.3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-top: 2.2rem;
+  padding-bottom: 2.2rem;
+}
+
+/* Alternate: even sections are more solid so the bar pattern reads clearly */
+.main > .section:nth-of-type(even) {
+  background: var(--bg-elevated);
+}
+
+.main > .section > * {
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space);
+  padding-right: var(--space);
 }
 
 .section-title {
@@ -310,13 +339,6 @@ body {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  color: var(--accent);
-}
-
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 400;
   color: var(--accent);
 }
 
@@ -862,7 +884,7 @@ body {
 
   .hero { min-height: 70vh; }
 
-  .section { padding: 1.6rem 1rem; }
+  .main > .section { padding-top: 1.6rem; padding-bottom: 1.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
