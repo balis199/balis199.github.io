@@ -322,6 +322,21 @@ body {
   border-bottom-color: transparent;
 }
 
+/* Flip alternation: start with see-through instead of solid */
+.main.flip > .section:nth-of-type(odd) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.main.flip > .section:nth-of-type(even) {
+  background: var(--bg-solid);
+  border-top-color: var(--border);
+  border-bottom-color: var(--border);
+}
+
 .main > .section > * {
   max-width: var(--max-w);
   margin-left: auto;
