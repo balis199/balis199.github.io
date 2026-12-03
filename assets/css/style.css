@@ -23,7 +23,7 @@
 
 [data-theme="light"] {
   --bg: #f6f6f4;
-  --bg-solid: #e9e9e4;
+  --bg-solid: #ffffff;
   --bg-elevated: rgba(255, 255, 255, 0.72);
   --bg-glass: rgba(255, 255, 255, 0.55);
   --bg-hover: rgba(236, 236, 234, 0.6);
@@ -722,6 +722,14 @@ body {
   opacity: 0.1;
   filter: grayscale(0.85) contrast(1.05);
   pointer-events: none;
+}
+
+/* The project SVGs have a dark background rect baked in; invert it in light
+   mode so the visual blends with the light page instead of showing as a
+   darker band */
+[data-theme="light"] .project-bg {
+  filter: grayscale(0.85) contrast(1.05) invert(0.92);
+  opacity: 0.08;
 }
 
 /* Hobbies page */
