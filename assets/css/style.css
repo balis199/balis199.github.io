@@ -422,11 +422,6 @@ body {
    accent colors stay as designed) */
 [data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: #f6f6f4; }
 
-/* The neon lime accent reads too yellow on a light background; swap it for a
-   muted olive in light mode, keeping the other accents as designed */
-[data-theme="light"] .card-thumb svg [stroke="#ccff00"] { stroke: #6b8f00; }
-[data-theme="light"] .card-thumb svg [fill="#ccff00"] { fill: #6b8f00; }
-
 /* --- Per-card hover animations on the inline SVG thumbnails ---
    All of these are killed by the global prefers-reduced-motion rule at the
    bottom of this file, so they only run when motion is allowed. */
