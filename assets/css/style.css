@@ -420,7 +420,7 @@ body {
 /* The card thumbnail SVGs have a dark background rect baked in; in light mode
    recolor just that rect to the page background (no filter inversion, so the
    accent colors stay as designed) */
-[data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: #f6f6f4; }
+[data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: #e9e9ec; }
 
 /* --- Per-card hover animations on the inline SVG thumbnails ---
    All of these are killed by the global prefers-reduced-motion rule at the
