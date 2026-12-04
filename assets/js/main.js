@@ -108,18 +108,11 @@ const heroCanvas = document.getElementById("hero-canvas");
 if (heroCanvas && !prefersReducedMotion) {
   const ctx = heroCanvas.getContext("2d");
   if (ctx) {
-  const light = root.dataset.theme === "light";
-  const blobs = light
-    ? [
-        { x: 0.22, y: 0.28, r: 0.5, c: "120,150,40", speed: 0.00045 },
-        { x: 0.82, y: 0.72, r: 0.55, c: "96,120,255", speed: 0.00032 },
-        { x: 0.62, y: 0.18, r: 0.4, c: "0,180,165", speed: 0.00038 },
-      ]
-    : [
-        { x: 0.22, y: 0.28, r: 0.5, c: "204,255,0", speed: 0.00045 },
-        { x: 0.82, y: 0.72, r: 0.55, c: "96,120,255", speed: 0.00032 },
-        { x: 0.62, y: 0.18, r: 0.4, c: "0,210,190", speed: 0.00038 },
-      ];
+  const blobs = [
+    { x: 0.22, y: 0.28, r: 0.5, c: "204,255,0", speed: 0.00045 },
+    { x: 0.82, y: 0.72, r: 0.55, c: "96,120,255", speed: 0.00032 },
+    { x: 0.62, y: 0.18, r: 0.4, c: "0,210,190", speed: 0.00038 },
+  ];
   let w = 0;
   let h = 0;
   const resize = () => {
