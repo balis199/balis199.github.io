@@ -233,6 +233,8 @@ body {
   pointer-events: none;
 }
 
+[data-theme="light"] #hero-canvas { opacity: 0.3; }
+
 .kicker {
   font-family: var(--font-mono);
   color: var(--accent);
