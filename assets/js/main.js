@@ -195,35 +195,55 @@ if (slotEls.length > 0) {
     .catch(() => {});
 }
 
-// Race split charts on hobbies.html: assets/data/race-splits.json holds the
+// Race pace charts on hobbies.html: assets/data/race-splits.json holds the
 // official chip-timed splits of the goal races. Each [data-race] figure gets
-// an inline SVG of cumulative time vs distance.
+// an inline SVG of pace per split segment (min/km); the y-axis is zoomed to
+// the observed pace range so small differences stay visible.
 function parseTime(t) {
   const parts = t.split(":").map(Number);
   return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
 }
 
-function renderSplitChart(el, race) {
-  const W = 320, H = 200, P = { l: 34, r: 10, t: 12, b: 22 };
-  const pts = race.splits.map(([km, t]) => ({ km, s: parseTime(t), label: t }));
+function fmtPace(secPerKm) {
+  const m = Math.floor(secPerKm / 60);
+  const s = Math.round(secPerKm % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function renderPaceChart(el, race) {
+  const W = 320, H = 200, P = { l: 44, r: 10, t: 12, b: 22 };
+  const pts = [{ km: 0, s: 0 }].concat(race.splits.map(([km, t]) => ({ km, s: parseTime(t) })));
+  const segs = [];
+  for (let i = 1; i < pts.length; i++) {
+    segs.push({
+      mid: (pts[i].km + pts[i - 1].km) / 2,
+      pace: (pts[i].s - pts[i - 1].s) / (pts[i].km - pts[i - 1].km),
+    });
+  }
   const maxKm = pts[pts.length - 1].km;
-  const maxS = pts[pts.length - 1].s;
+  const paces = segs.map((s) => s.pace);
+  let lo = Math.min(...paces);
+  let hi = Math.max(...paces);
+  const pad = Math.max((hi - lo) * 0.25, 5);
+  lo -= pad;
+  hi += pad;
+  const avg = pts[pts.length - 1].s / maxKm;
   const x = (km) => P.l + ((W - P.l - P.r) * km) / maxKm;
-  const y = (s) => H - P.b - ((H - P.t - P.b) * s) / maxS;
-  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(p.km).toFixed(1)},${y(p.s).toFixed(1)}`).join(" ");
-  const dots = pts
-    .map((p) => `<circle class="dot" cx="${x(p.km).toFixed(1)}" cy="${y(p.s).toFixed(1)}" r="3"/>`)
+  const y = (p) => H - P.b - ((H - P.t - P.b) * (p - lo)) / (hi - lo);
+  const line = segs.map((s, i) => `${i ? "L" : "M"}${x(s.mid).toFixed(1)},${y(s.pace).toFixed(1)}`).join(" ");
+  const dots = segs
+    .map((s) => `<circle class="dot" cx="${x(s.mid).toFixed(1)}" cy="${y(s.pace).toFixed(1)}" r="3"/>`)
     .join("");
-  const first = pts[0], last = pts[pts.length - 1];
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <line class="axis" x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}"/>
     <line class="axis" x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H - P.b}"/>
+    <line class="avg" x1="${P.l}" y1="${y(avg).toFixed(1)}" x2="${W - P.r}" y2="${y(avg).toFixed(1)}"/>
     <path class="line" d="${line}"/>
     ${dots}
-    <text x="${x(first.km)}" y="${H - 6}" text-anchor="middle">0</text>
-    <text x="${x(last.km)}" y="${H - 6}" text-anchor="middle">${last.km} km</text>
-    <text x="${P.l - 4}" y="${y(0) + 3}" text-anchor="end">0:00</text>
-    <text x="${P.l - 4}" y="${y(maxS) + 3}" text-anchor="end">${last.label}</text>
+    <text x="${P.l}" y="${H - 6}">0</text>
+    <text x="${W - P.r}" y="${H - 6}" text-anchor="end">${maxKm} km</text>
+    <text x="${P.l - 4}" y="${y(hi) + 3}" text-anchor="end">${fmtPace(hi)}/km</text>
+    <text x="${P.l - 4}" y="${y(lo) + 3}" text-anchor="end">${fmtPace(lo)}/km</text>
   </svg>`;
 }
 
@@ -235,7 +255,7 @@ if (chartEls.length > 0) {
       if (!data) return;
       chartEls.forEach((el) => {
         const race = (data.races || []).find((x) => x.id === el.dataset.race);
-        if (race) renderSplitChart(el, race);
+        if (race) renderPaceChart(el, race);
       });
     })
     .catch(() => {});
