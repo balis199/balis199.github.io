@@ -423,9 +423,9 @@ body {
 
 /* Card thumbnail SVGs: semi-transparent background in both themes and no
    gradient fades, so the animated page background shows through the image */
-.card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(11, 11, 16, 0.35); }
+.card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(11, 11, 16, 0.100); }
 .card-thumb svg > rect[fill^="url("] { fill: transparent; }
-[data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(130, 130, 138, 0.28); }
+[data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(130, 130, 138, 0.1); }
 
 /* --- Per-card hover animations on the inline SVG thumbnails ---
    All of these are killed by the global prefers-reduced-motion rule at the
