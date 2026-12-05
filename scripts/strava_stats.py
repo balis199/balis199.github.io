@@ -33,6 +33,13 @@ DISTANCES = {
     "10k": (9700, 10300, 10000, "10k_pr"),
 }
 
+# Official chip times from the race results, which take precedence over the
+# pace-projected Strava moving times for these races
+CHIP_TIME_OVERRIDES = {
+    "marathon_pr": "3:59:32",  # TCS Amsterdam Marathon 2025, chip time (Sporthive)
+    "half_pr": "1:43:55",  # NN CPC Loop Den Haag 2026, netto tijd (ACN Timing)
+}
+
 
 def api_call(req: urllib.request.Request) -> dict | list:
     try:
@@ -97,8 +104,9 @@ def main() -> None:
     out_path = sys.argv[1] if len(sys.argv) > 1 else "assets/data/strava.json"
     activities = get_activities(get_access_token())
     stats = compute_stats(activities)
+    stats.update(CHIP_TIME_OVERRIDES)
     stats["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    stats["source"] = "Strava API v3, pace-projected best times over official race distances"
+    stats["source"] = "Official chip times for marathon/half PR; Strava API v3, pace-projected best times for the rest"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
