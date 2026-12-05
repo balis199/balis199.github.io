@@ -784,15 +784,29 @@ body {
 
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Race split charts inside .photo figures; bottom inset keeps the svg clear
-   of the figcaption bar */
-.chart { position: absolute; inset: 0 0 1.7rem 0; padding: 0.4rem; }
+/* Race pace charts: one continuous frame like the surf photo strip above,
+   panels edge to edge, no gaps, no captions, no border box */
+.chart-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 1.4rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 5;
+  background: var(--bg-elevated);
+}
+
+.chart { min-width: 0; }
 .chart svg { width: 100%; height: 100%; display: block; }
 .chart .axis { stroke: var(--border); stroke-width: 1; }
 .chart .avg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
 .chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 .chart .dot { fill: var(--accent); }
 .chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 9px; }
+
+@media (max-width: 640px) {
+  .chart-strip { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .chart-strip .chart { aspect-ratio: 8 / 5; }
+}
 
 /* One continuous frame: the surf photos sit edge to edge in a single strip,
    no gaps, no captions, no border box */

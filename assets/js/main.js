@@ -211,7 +211,7 @@ function fmtPace(secPerKm) {
 }
 
 function renderPaceChart(el, race) {
-  const W = 320, H = 200, P = { l: 44, r: 10, t: 12, b: 22 };
+  const W = 320, H = 200, P = { l: 44, r: 10, t: 20, b: 22 };
   const pts = [{ km: 0, s: 0 }].concat(race.splits.map(([km, t]) => ({ km, s: parseTime(t) })));
   const segs = [];
   for (let i = 1; i < pts.length; i++) {
@@ -235,6 +235,7 @@ function renderPaceChart(el, race) {
     .map((s) => `<circle class="dot" cx="${x(s.mid).toFixed(1)}" cy="${y(s.pace).toFixed(1)}" r="3"/>`)
     .join("");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <text x="${W - P.r}" y="${P.t - 8}" text-anchor="end">${race.name} (chip ${race.chip})</text>
     <line class="axis" x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}"/>
     <line class="axis" x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H - P.b}"/>
     <line class="avg" x1="${P.l}" y1="${y(avg).toFixed(1)}" x2="${W - P.r}" y2="${y(avg).toFixed(1)}"/>
