@@ -55,13 +55,58 @@
 
     <section class="section project-section">
       <div class="project-bg" style="background-image: url('assets/img/tennis.svg')" aria-hidden="true"></div>
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Match play in tennis varies strongly in duration and intensity depending on how the match unfolds, and coaches wanted insight into that. Hawkeye tracks ball and player positions over the whole match and recognizes shots and other events, so the external load can be derived from it.</p>
-        <p>The intensitydata package filters and computes the desired intensity parameters from raw Hawkeye JSON: distance covered, sprint speed, shot count and more, both simple and more complex parameters. The results are structured in SQL so they feed straight into a dashboard for coaches, to optimize training programs of top tennis players.</p>
+        <p>Match play in tennis varies strongly in duration and intensity, and coaches at the KNLTB wanted insight into it. Hawkeye already tracks ball and player positions and events for the whole match, but the raw JSON is unusable directly. This internship built intensitydata, a Python package that turns that raw data into workload and intensity metrics. Following the KNLTB medallion structure, the results land in SQL and feed a coach dashboard. The package computes covered distance, distance per speed zone, direction of movement, changes of direction, distance to stroke, number of serves, work-to-rest ratio and effective playing time.</p>
       </div>
-      <p class="muted reveal" style="margin-top:1.4rem">More details, figures and pictures will be added here.</p>
-      <div class="card-links reveal" style="margin-top:1rem">
-          <span class="card-note">Internship report (KNLTB)</span>
+      <figure class="figure reveal">
+        <img src="assets/img/project-knltb-fig1.png" alt="Player trajectory with detected changes of direction overlaid on a tennis video still" loading="lazy">
+        <figcaption>Detected changes of direction (COD 1-5) on a player's Hawkeye trajectory, validated against video.</figcaption>
+      </figure>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
+      <div class="bio reveal">
+        <p>Coaches of top tennis players tune training programs based on workload, but during matches that is hard to judge. Hawkeye produces a huge network of JSON files per rally, far too raw to read directly. The goal was a package that filters and computes the desired intensity parameters so coaches get a working dashboard.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
+      <div class="bio reveal">
+        <p>Four sprints: (1) parse Hawkeye JSON into dataframes with the simple metrics, (2) the complex ones, especially change of direction, detected by comparing mean velocity vectors before and after each point and tuned against video, (3) design the package around the medallion structure (bronze raw JSON, silver dataframes, gold dashboard-ready tables in SQL), (4) build the final package, PEP8-clean and extensible to other measurement systems.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
+      <div class="bio reveal">
+        <p>All eight intensity parameters are computed per point and exported for the dashboard prototype. Change-of-direction detections were checked frame by frame against the match video.</p>
+      </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-knltb-fig2.png" alt="Example output of the intensitydata package as a dataframe" loading="lazy">
+        <figcaption>Example output of the package: per-point intensity metrics as a dataframe, ready for SQL and the dashboard.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-knltb-fig3.png" alt="Court position with speed and acceleration over time" loading="lazy">
+        <figcaption>Position on court with speed and acceleration, used to define and tune change-of-direction detection against video.</figcaption>
+      </figure>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
+      <div class="bio reveal">
+        <p>The package meets the requirements and is in use at the KNLTB, ready for further development. The coach review suggested stricter change-of-direction thresholds, which is a small change. Automating the whole flow with a pipeline is the recommended next step.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
+      <div class="bio reveal">
+        <p>Real sports data is messy and definitions matter: what counts as a change of direction had to be agreed with a coach. Working in sprints kept the project on track, and designing the package for handover made it actually usable by others.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</h2>
+      <div class="card-links reveal">
+          <span class="card-note">Internship report (KNLTB, not public)</span>
+          <span class="card-note">intensitydata package (internal to KNLTB)</span>
       </div>
       <p class="more-link reveal"><a href="projects.html">&lt;- All projects</a></p>
     </section>

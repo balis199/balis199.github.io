@@ -765,6 +765,24 @@ body {
   opacity: 0.08;
 }
 
+/* Project page figures: sit in the normal content column of a section bar */
+.figure { margin: 0 0 1.4rem; }
+
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-solid);
+}
+
+.figure figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
 /* Hobbies page */
 .photo-grid {
   display: grid;
