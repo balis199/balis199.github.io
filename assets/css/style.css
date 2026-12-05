@@ -362,6 +362,14 @@ body {
   color: var(--accent);
 }
 
+.section-sub {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-top: -0.8rem;
+  margin-bottom: 1.2rem;
+}
+
 /* Cards: glassmorphism, semi-transparent so the canvas shows through */
 .card-grid {
   display: grid;
