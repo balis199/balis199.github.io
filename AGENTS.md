@@ -66,7 +66,28 @@ repo and does not apply here.
   browser's localStorage (use a fine-grained PAT with Contents read+write on
   this repo only).
 - `feedback/pending.json` and issues labeled `feedback` are the input for the
-  next iteration: read them, implement the notes, commit.
+  next iteration: read them, implement the notes, commit. Close them with the
+  `gh` CLI (e.g. `gh issue close 7 --repo balis199/balis199.github.io`), not the
+  agent connector: `connector_github_app` is a read-only GitHub App token and
+  gets 403 on issue/comment writes.
+
+## Design decisions (learned the hard way)
+
+- Sections are full-width horizontal bars alternating solid (`--bg-solid`) and
+  fully transparent, so the animated canvas shows through the transparent
+  ones. `about.html` uses `class="main flip"` to start with transparent.
+- Project cards: the thumbnail SVG must stay see-through (its baked-in dark
+  `rect[fill="#0b0b10"]` is recolored semi-transparent via CSS attribute
+  selectors and the `url(#...)` gradient rects are hidden, in both themes),
+  while `.card-body` (the text) is solid `--bg-solid`. Do not use
+  `filter: invert()` on SVGs: it destroys the accent colors.
+- Project detail pages: the project SVG is a full-page `position: fixed`
+  background (`.project-bg`). SVG files have no intrinsic size, so use an
+  `<img>` with `object-fit: cover` or set a matching `background-color`,
+  otherwise wide screens show side bars where the SVG rect ends.
+- Strava PRs must be pace-projected onto the exact official distances
+  (42195 / 21097.5 / 10000 m), not the raw moving time of a run in a distance
+  window, otherwise they disagree with Strava's own records.
 
 ## Workflow
 
