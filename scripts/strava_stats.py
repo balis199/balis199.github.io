@@ -5,8 +5,10 @@ from GitHub repo secrets via environment variables and are never written to
 the repo. Stdlib only, so the workflow needs no pip install.
 
 Note: the Strava API v3 has no personal-records endpoint, so "PRs" here are
-computed as the best times over standard race distances from the activity
-history (races are logged as activities at those distances).
+approximated from the activity history: for every run whose GPS distance falls
+in a generous window around an official race distance, the moving time is
+pace-projected onto the exact official distance, matching how Strava derives
+its own distance records.
 """
 
 from __future__ import annotations
@@ -23,12 +25,12 @@ TOKEN_URL = "https://www.strava.com/oauth/token"
 ACTIVITIES_URL = "https://www.strava.com/api/v3/athlete/activities"
 MAX_PAGES = 50  # 50 * 200 = 10k activities, well within the daily read limit
 
-# name -> (min meters, max meters, json key); windows are generous because
-# GPS-measured race distances drift around the official ones
+# name -> (min meters, max meters, official meters, json key); windows are generous because
+# GPS-measured race distances drift around the official ones. Each run's moving time is pace-projected onto the exact official distance (moving_time * official / measured), matching how Strava derives its distance records
 DISTANCES = {
-    "marathon": (41500, 43000, "marathon_pr"),
-    "half": (20500, 21600, "half_pr"),
-    "10k": (9700, 10300, "10k_pr"),
+    "marathon": (41500, 43000, 42195, "marathon_pr"),
+    "half": (20500, 21600, 21097.5, "half_pr"),
+    "10k": (9700, 10300, 10000, "10k_pr"),
 }
 
 
@@ -77,10 +79,16 @@ def fmt_time(seconds: float) -> str:
 def compute_stats(activities: list[dict]) -> dict:
     runs = [a for a in activities if a.get("type") == "Run"]
     stats: dict = {}
-    for lo, hi, key in DISTANCES.values():
+    for lo, hi, official, key in DISTANCES.values():
         efforts = [a for a in runs if lo <= a.get("distance", 0) <= hi]
-        stats[key] = fmt_time(min(a["moving_time"] for a in efforts)) if efforts else None
-    lo, hi, _ = DISTANCES["marathon"]
+        # pace-project each run's moving time onto the exact official distance
+        projected = [
+            a["moving_time"] * official / a["distance"]
+            for a in efforts
+            if a.get("distance") and a.get("moving_time")
+        ]
+        stats[key] = fmt_time(min(projected)) if projected else None
+    lo, hi, _, _ = DISTANCES["marathon"]
     stats["marathons"] = sum(1 for a in runs if lo <= a.get("distance", 0) <= hi)
     return stats
 
@@ -90,7 +98,7 @@ def main() -> None:
     activities = get_activities(get_access_token())
     stats = compute_stats(activities)
     stats["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    stats["source"] = "Strava API v3, best times over standard race distances"
+    stats["source"] = "Strava API v3, pace-projected best times over official race distances"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)

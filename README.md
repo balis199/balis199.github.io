@@ -88,11 +88,14 @@ The running stat slots are filled at page load from `assets/data/strava.json`.
 That file is produced by the `Refresh Strava stats` workflow
 (`.github/workflows/strava-stats.yml`, weekly + manual dispatch), which runs
 `scripts/strava_stats.py`: it exchanges a refresh token for an access token,
-page through `/athlete/activities`, and computes best times over standard
-race distances (marathon 41.5-43.0 km, half 20.5-21.6 km, 10K 9.7-10.3 km; the windows are generous because GPS distances drift around the official ones)
-plus the marathon count. The API has no personal-records endpoint, so these
-are best times from the logged activity history. If the file is missing the
-slots keep their `...` placeholder.
+pages through `/athlete/activities`, and approximates personal records over
+standard race distances (marathon 42.195 km, half 21.0975 km, 10K 10 km): every
+run whose GPS distance falls in a generous window around the official distance
+is pace-projected onto the exact official distance (moving time * official /
+measured), matching how Strava derives its own distance records, and the best
+projection wins. The API has no personal-records endpoint, so these are
+best-effort approximations from the logged activity history. If the file is
+missing the slots keep their `...` placeholder.
 
 One-time setup (never paste the secrets into chat or commit them):
 
