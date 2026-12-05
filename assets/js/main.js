@@ -195,6 +195,52 @@ if (slotEls.length > 0) {
     .catch(() => {});
 }
 
+// Race split charts on hobbies.html: assets/data/race-splits.json holds the
+// official chip-timed splits of the goal races. Each [data-race] figure gets
+// an inline SVG of cumulative time vs distance.
+function parseTime(t) {
+  const parts = t.split(":").map(Number);
+  return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
+}
+
+function renderSplitChart(el, race) {
+  const W = 320, H = 200, P = { l: 34, r: 10, t: 12, b: 22 };
+  const pts = race.splits.map(([km, t]) => ({ km, s: parseTime(t), label: t }));
+  const maxKm = pts[pts.length - 1].km;
+  const maxS = pts[pts.length - 1].s;
+  const x = (km) => P.l + ((W - P.l - P.r) * km) / maxKm;
+  const y = (s) => H - P.b - ((H - P.t - P.b) * s) / maxS;
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(p.km).toFixed(1)},${y(p.s).toFixed(1)}`).join(" ");
+  const dots = pts
+    .map((p) => `<circle class="dot" cx="${x(p.km).toFixed(1)}" cy="${y(p.s).toFixed(1)}" r="3"/>`)
+    .join("");
+  const first = pts[0], last = pts[pts.length - 1];
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <line class="axis" x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}"/>
+    <line class="axis" x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H - P.b}"/>
+    <path class="line" d="${line}"/>
+    ${dots}
+    <text x="${x(first.km)}" y="${H - 6}" text-anchor="middle">0</text>
+    <text x="${x(last.km)}" y="${H - 6}" text-anchor="middle">${last.km} km</text>
+    <text x="${P.l - 4}" y="${y(0) + 3}" text-anchor="end">0:00</text>
+    <text x="${P.l - 4}" y="${y(maxS) + 3}" text-anchor="end">${last.label}</text>
+  </svg>`;
+}
+
+const chartEls = document.querySelectorAll("[data-race]");
+if (chartEls.length > 0) {
+  fetch("assets/data/race-splits.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      chartEls.forEach((el) => {
+        const race = (data.races || []).find((x) => x.id === el.dataset.race);
+        if (race) renderSplitChart(el, race);
+      });
+    })
+    .catch(() => {});
+}
+
 // Service worker: network-first so deploys show up immediately instead of
 // waiting out the Pages cache (max-age=600). Registered from main.js; the
 // worker itself lives at sw.js in the repo root for full scope.
