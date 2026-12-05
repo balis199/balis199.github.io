@@ -97,6 +97,8 @@ def compute_stats(activities: list[dict]) -> dict:
         stats[key] = fmt_time(min(projected)) if projected else None
     lo, hi, _, _ = DISTANCES["marathon"]
     stats["marathons"] = sum(1 for a in runs if lo <= a.get("distance", 0) <= hi)
+    lo, hi, _, _ = DISTANCES["half"]
+    stats["half_marathons"] = sum(1 for a in runs if lo <= a.get("distance", 0) <= hi)
     return stats
 
 

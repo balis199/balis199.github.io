@@ -3,6 +3,7 @@
   "half_pr": "1:43:55",
   "10k_pr": "47:28",
   "marathons": 1,
+  "half_marathons": 1,
   "updated": "2026-12-05",
   "source": "Official chip times (TCS Amsterdam Marathon 2025, NN CPC Loop Den Haag 2026) for marathon/half PR; Strava API v3 for the rest"
 }

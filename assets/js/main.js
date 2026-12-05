@@ -181,6 +181,7 @@ if (slotEls.length > 0) {
         "half-pr": data.half_pr,
         "10k-pr": data["10k_pr"],
         "marathons": data.marathons,
+        "half-marathons": data.half_marathons,
       };
       slotEls.forEach((el) => {
         const v = map[el.dataset.slot];
