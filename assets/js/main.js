@@ -239,6 +239,7 @@ function renderPaceChart(el, race) {
     <line class="axis" x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}"/>
     <line class="axis" x1="${P.l}" y1="${P.t}" x2="${P.l}" y2="${H - P.b}"/>
     <line class="avg" x1="${P.l}" y1="${y(avg).toFixed(1)}" x2="${W - P.r}" y2="${y(avg).toFixed(1)}"/>
+    <text x="${W - P.r - 3}" y="${(y(avg) - 3).toFixed(1)}" text-anchor="end">avg ${fmtPace(avg)}/km</text>
     <path class="line" d="${line}"/>
     ${dots}
     <text x="${P.l}" y="${H - 6}">0</text>
