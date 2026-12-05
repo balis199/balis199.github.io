@@ -427,6 +427,19 @@ body {
 .card-thumb svg > rect[fill^="url("] { fill: transparent; }
 [data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(130, 130, 138, 0.1); }
 
+/* Light mode: mute the neon SVG accents (tuned for dark backgrounds) to
+   desaturated variants so they are not too bright on the light background */
+[data-theme="light"] .card-thumb svg [stroke="#ccff00"] { stroke: #6a9a00; }
+[data-theme="light"] .card-thumb svg [fill="#ccff00"] { fill: #6a9a00; }
+[data-theme="light"] .card-thumb svg [stroke="#00d2be"] { stroke: #0e8a7d; }
+[data-theme="light"] .card-thumb svg [fill="#00d2be"] { fill: #0e8a7d; }
+[data-theme="light"] .card-thumb svg [stroke="#ff8a00"] { stroke: #c26a00; }
+[data-theme="light"] .card-thumb svg [fill="#ff8a00"] { fill: #c26a00; }
+[data-theme="light"] .card-thumb svg [stroke="#8b5cf6"] { stroke: #6d4fc4; }
+[data-theme="light"] .card-thumb svg [fill="#8b5cf6"] { fill: #6d4fc4; }
+[data-theme="light"] .card-thumb svg [stroke="#ff5c5c"] { stroke: #c04545; }
+[data-theme="light"] .card-thumb svg [fill="#ff5c5c"] { fill: #c04545; }
+
 /* --- Per-card hover animations on the inline SVG thumbnails ---
    All of these are killed by the global prefers-reduced-motion rule at the
    bottom of this file, so they only run when motion is allowed. */
