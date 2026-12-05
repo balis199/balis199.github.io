@@ -362,12 +362,6 @@ body {
   color: var(--accent);
 }
 
-.section-sub {
-  color: var(--muted);
-  margin-top: -0.8rem;
-  margin-bottom: 1.2rem;
-}
-
 /* Cards: glassmorphism, semi-transparent so the canvas shows through */
 .card-grid {
   display: grid;
