@@ -15,7 +15,7 @@ with backdrop blur so the animated background shows through.
 ├── index.html            landing: hero (canvas backdrop + typing tagline), selected work, quick facts
 ├── projects.html         filterable grid of 6 curated projects, each card links to its detail page
 ├── project-*.html        one detail page per project (project-uav, -surf, -knltb, -bmx, -aml, -abm),
-│                         scaffolded with summary + thumbnail, to be filled with details and pictures
+│                         paper-like write-ups (abstract, why/how/what, conclusions, links) with figures
 ├── about.html            bio, experience timeline, education, skills
 ├── hobbies.html          surfing/coaching + running, with photo slots (assets/img/hobby-*.jpg)
 │                         that show a placeholder until real photos are dropped in
@@ -23,7 +23,8 @@ with backdrop blur so the animated background shows through.
 ├── sw.js                 service worker: network-first for same-origin GETs, so a push shows up
 │                         on the next load instead of after the Pages cache (max-age=600) expires
 ├── scripts/strava_stats.py  pulls run stats from the Strava API, writes assets/data/strava.json
-├── .github/workflows/strava-stats.yml  runs it weekly + on demand, commits the JSON
+├── scripts/check_pages.py   asserts all *.html share navbar, footer and script order (run locally)
+├── .github/workflows/strava-stats.yml  runs strava_stats.py weekly + on demand, commits the JSON
 ├── assets/data/strava.json  the stats file hobbies.html loads (created by the workflow)
 ├── feedback/             collected feedback (pending.json pushed by feedback mode, manual exports)
 ├── assets/
@@ -38,8 +39,10 @@ with backdrop blur so the animated background shows through.
 
 ## Editing content
 
-- Pages are plain HTML; the top navbar markup is duplicated in each page, so keep
-  it identical across all files.
+- Pages are plain HTML; the top navbar and footer markup are duplicated in each
+  page, so keep them identical across all files. `python scripts/check_pages.py`
+  verifies navbar, footer, script order and duplicate element ids across all
+  pages; run it after editing any page.
 - Projects live as `<article class="card project-card" data-categories="...">`
   in `projects.html`. Categories feed the filter buttons (`all`, `ml`,
   `sport`, `data`, `sim`). Each card links (whole card, via `.card-link`) to

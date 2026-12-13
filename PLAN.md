@@ -22,7 +22,8 @@ and conventions live in `AGENTS.md`; this file tracks content and plan.
 Portfolio/
 ├── index.html            landing: hero (canvas + typing tagline), selected work, quick facts
 ├── projects.html         filterable grid of 6 project cards, each links to its detail page
-├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm)
+├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm),
+│                         paper-like write-ups with figures (see PROJECT-PAGES-PLAN.md)
 ├── about.html            bio, experience timeline, education, skills
 ├── hobbies.html          surfing/coaching + running: photo slots (assets/img/hobby-*.jpg),
 │                         Strava stat slots (values filled from Strava)
@@ -30,6 +31,7 @@ Portfolio/
 ├── sw.js                 service worker: network-first, deploys show on next load (no cache wait)
 ├── scripts/strava_stats.py + .github/workflows/strava-stats.yml
 │                         weekly Actions job: Strava API -> assets/data/strava.json (race PR slots)
+├── scripts/check_pages.py  asserts all pages share navbar, footer and script order
 ├── assets/data/strava.json   stats file loaded by hobbies.html at runtime
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties), dark/light themes, responsive
@@ -109,7 +111,6 @@ Portfolio/
   (strava.com/athletes/113331667), stat slots auto-filled from the Strava API
   via the strava-stats workflow (secrets set, see README); still open:
   running photos (assets/img/hobby-run-1..2.jpg)
-- Fill the 6 project detail pages with actual details, figures and pictures
 - Portrait photo for the hero (currently pure typography)
 - Set `enabled: false` in `assets/js/feedback-config.js` before sharing the
   site broadly, so no feedback UI ships

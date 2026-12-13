@@ -11,10 +11,11 @@ repo and does not apply here.
   `projects.html`, `about.html`, `hobbies.html`, `contact.html`, plus one
   detail page per project (`project-<slug>.html`, linked from the project
   cards). The navbar markup lives in the duplicated header of every page.
-- Shared layout on every page: the `<header class="navbar">` markup is duplicated
-  in each HTML file, keep it identical, and load the scripts at the end of
-  `<body>` in this order: `assets/js/feedback-config.js`,
-  `assets/js/feedback.js`, `assets/js/main.js`.
+- Shared layout on every page: the `<header class="navbar">` and
+  `<footer class="footer">` markup are duplicated in each HTML file, keep them
+  identical (enforced by `scripts/check_pages.py`, run it after editing a
+  page), and load the scripts at the end of `<body>` in this order:
+  `assets/js/feedback-config.js`, `assets/js/feedback.js`, `assets/js/main.js`.
 - All styling in `assets/css/style.css`; behavior split over
   `assets/js/main.js` (theme, nav, scroll reveals, project filter, hero
   canvas/typing, service worker registration) and `assets/js/feedback.js`
@@ -30,6 +31,9 @@ repo and does not apply here.
 - Sections and cards use semi-transparent backgrounds with backdrop blur
   (glassmorphism horizontal bars), so the animated hero canvas shows through.
 - Nav links and section titles use inline SVG icons (stroke-based, currentColor).
+- SVG ids must be unique within a page: the inline card thumbnails each define a
+  `<radialGradient>`, so give each a slug-based id (`g-uav`, `g-surf`, ...)
+  instead of a shared `id="g"`.
 - Design tokens (colors, spacing, type scale) as CSS custom properties at the
   top of `style.css`. Dark theme is the default; light theme via
   `data-theme="light"` on `<html>`, persisted in localStorage.
@@ -49,8 +53,8 @@ repo and does not apply here.
   hover animations can reach its elements; the standalone file in
   `assets/img/` is kept for the detail-page background), title, one-paragraph
   description, tech tags, links (GitHub/demo/report). The whole card links to
-  its `project-<slug>.html` detail page (stretched `.card-link`); scaffold the
-  detail page first, fill it with details and pictures later.
+  its `project-<slug>.html` detail page (stretched `.card-link`); the detail
+  pages carry the full paper-like write-up (see PROJECT-PAGES-PLAN.md).
 - Keep personal contact details (phone, address) off the site; email, GitHub,
   LinkedIn only (LinkedIn: `https://www.linkedin.com/in/mark-schuddeboom/`).
 

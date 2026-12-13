@@ -22,13 +22,6 @@
       </button>
     </div>
     <div class="navbar-right">
-      <nav><ul class="nav" id="nav">
-        <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
-        <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
-        <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
-        <li><a class="nav-link" href="hobbies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Hobbies</a></li>
-        <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
-      </ul></nav>
       <div class="navbar-actions">
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
         <div class="socials">
@@ -39,6 +32,13 @@
       </div>
     </div>
   </header>
+  <nav><ul class="nav" id="nav">
+    <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+    <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
+    <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
+    <li><a class="nav-link" href="hobbies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Hobbies</a></li>
+    <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+  </ul></nav>
 
   <main class="main">
     <header class="page-head">
@@ -59,13 +59,13 @@
         <a class="card-thumb" href="project-uav.html" aria-label="Open project page: UA-MM-fusion UAV detection">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.35" cy="0.35" r="1">
+    <radialGradient id="g-uav" cx="0.35" cy="0.35" r="1">
       <stop offset="0" stop-color="#ccff00" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-uav)"/>
   <circle cx="400" cy="225" r="130" fill="none" stroke="#3a3a46" stroke-width="2" stroke-dasharray="4 8"/>
   <g class="uav-drone">
     <g stroke="#ccff00" stroke-width="4" fill="none">
@@ -95,13 +95,13 @@
         <a class="card-thumb" href="project-surf.html" aria-label="Open project page: 3D motion analysis of surfing">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.7" cy="0.3" r="1">
+    <radialGradient id="g-surf" cx="0.7" cy="0.3" r="1">
       <stop offset="0" stop-color="#00d2be" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#00d2be" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-surf)"/>
   <g fill="none" stroke="#00d2be" stroke-width="5" stroke-linecap="round">
     <path d="M-20,330 C120,210 240,430 400,320 C560,210 680,430 820,320"/>
     <path d="M-20,380 C120,270 240,470 400,370 C560,270 680,470 820,370" opacity="0.45"/>
@@ -127,13 +127,13 @@
         <a class="card-thumb" href="project-knltb.html" aria-label="Open project page: intensitydata (KNLTB)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.3" cy="0.7" r="1">
+    <radialGradient id="g-knltb" cx="0.3" cy="0.7" r="1">
       <stop offset="0" stop-color="#ccff00" stop-opacity="0.2"/>
       <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-knltb)"/>
   <g stroke="#2e4a1f" stroke-width="3" fill="none">
     <rect x="140" y="90" width="520" height="270"/>
     <line x1="140" y1="225" x2="660" y2="225"/>
@@ -159,13 +159,13 @@
         <a class="card-thumb" href="project-bmx.html" aria-label="Open project page: BMX frontflip analysis (USPC)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.5" cy="0.25" r="1">
+    <radialGradient id="g-bmx" cx="0.5" cy="0.25" r="1">
       <stop offset="0" stop-color="#ff8a00" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-bmx)"/>
   <line x1="60" y1="380" x2="740" y2="380" stroke="#3a3a46" stroke-width="3"/>
   <line x1="120" y1="380" x2="200" y2="320" stroke="#ff8a00" stroke-width="6" stroke-linecap="round"/>
   <path d="M200,320 Q400,60 600,320" fill="none" stroke="#ff8a00" stroke-width="5" stroke-dasharray="10 10"/>
@@ -190,13 +190,13 @@
         <a class="card-thumb" href="project-aml.html" aria-label="Open project page: Feathers in Focus (Applied ML)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.5" cy="0.5" r="1">
+    <radialGradient id="g-aml" cx="0.5" cy="0.5" r="1">
       <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.25"/>
       <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-aml)"/>
   <g class="edge edge-in" stroke="#8b5cf6" stroke-width="2" opacity="0.55">
     <line x1="180" y1="140" x2="400" y2="120"/><line x1="180" y1="140" x2="400" y2="225"/><line x1="180" y1="140" x2="400" y2="330"/>
     <line x1="180" y1="225" x2="400" y2="120"/><line x1="180" y1="225" x2="400" y2="225"/><line x1="180" y1="225" x2="400" y2="330"/>
@@ -231,13 +231,13 @@
         <a class="card-thumb" href="project-abm.html" aria-label="Open project page: Football riots agent-based modeling">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="g" cx="0.5" cy="0.4" r="1">
+    <radialGradient id="g-abm" cx="0.5" cy="0.4" r="1">
       <stop offset="0" stop-color="#ff5c5c" stop-opacity="0.2"/>
       <stop offset="1" stop-color="#ff5c5c" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#g-abm)"/>
   <g class="sq" stroke="#3a3a46" stroke-width="2" fill="none">
     <rect x="220" y="105" width="26" height="26"/><rect x="270" y="105" width="26" height="26"/><rect x="320" y="105" width="26" height="26"/><rect x="370" y="105" width="26" height="26"/><rect x="420" y="105" width="26" height="26"/><rect x="470" y="105" width="26" height="26"/><rect x="520" y="105" width="26" height="26"/>
     <rect x="220" y="155" width="26" height="26"/><rect x="270" y="155" width="26" height="26"/><rect x="320" y="155" width="26" height="26"/><rect x="370" y="155" width="26" height="26"/><rect x="420" y="155" width="26" height="26"/><rect x="470" y="155" width="26" height="26"/><rect x="520" y="155" width="26" height="26"/>
