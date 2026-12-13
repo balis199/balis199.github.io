@@ -60,6 +60,11 @@
       <div class="bio reveal">
         <p>UAVs have gone from toys to war machines, creating an urgent need for anti-UAV detection. Most research uses single modalities, which work on clean data but fail when the data stream is corrupted by weather, sensor failure or modality limitations. Multimodal fusion is being investigated for robustness, but naive fusion still leaves performance vulnerable to adverse conditions. Recent work by Golovchits and Suttorp implemented uncertainty-aware fusion but never systematically tested how the different kinds of uncertainty affect it. This thesis explores corrupting and manipulating the datasets to create adverse and out-of-distribution conditions, and asks: how can uncertainty-aware sensor fusion improve multimodal anti-UAV detection in adverse and OOD conditions? Uncertainty is split into absence (missing or disrupted information), epistemic (unseen information) and disagreement (conflicting modalities), each tested by its own ablation.</p>
       </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-uav-fig1-rgb.png" alt="Visible RGB frame of a UAV against an overcast sky" loading="lazy">
+        <img src="assets/img/project-uav-fig1-ir.png" alt="Infrared frame of the same UAV as a bright hot blob" loading="lazy" style="margin-top:0.6rem">
+        <figcaption>One Anti-UAV300 sample, both modalities: the drone as a dark silhouette in RGB (top) and as a bright hot spot in thermal (bottom). Fusion is exactly about combining these two views.</figcaption>
+      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
@@ -78,6 +83,21 @@
       <div class="bio reveal">
         <p>So far, the data side is built and the model side is in early stages. For Anti-UAV300 I cut the videos into 29,727 per-frame PNGs per modality and indexed them in SQLite with ground-truth boxes, drone-presence flags and ten adverse-condition one-hots; a PyTorch Dataset yields aligned RGB-T pairs with chainable views (per condition, drone-only, subsampling). The RGB/IR alignment was explored and ruled out: the two ground-truth streams disagree themselves, so the direction is unaligned fusion. On the model side there are first YOLOv5/UNet feature extraction and thermal predictions from an EDTC checkpoint. The active dataset is now MMAUD, imported from Hugging Face with a rosbag replayer in Rerun to inspect all modalities. The fusion model, training loop and evaluation are the next steps.</p>
       </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-uav-fig2-rgb.png" alt="Visible RGB frame at night: nearly black except the drone's navigation lights" loading="lazy">
+        <img src="assets/img/project-uav-fig2-ir.png" alt="Infrared frame at night: the drone as a clean bright hot blob" loading="lazy" style="margin-top:0.6rem">
+        <figcaption>Low illumination (LI): RGB is almost black except nav lights, thermal still shows the drone clearly. This is the absence-uncertainty case the fusion must survive.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-uav-fig3-rgb.png" alt="Visible RGB frame in thermal crossover: the drone is only a tiny glint" loading="lazy">
+        <img src="assets/img/project-uav-fig3-ir.png" alt="Infrared frame in thermal crossover: the drone as a clean dot" loading="lazy" style="margin-top:0.6rem">
+        <figcaption>Thermal crossover (TC): the RGB stream loses the drone to a sun glint, the IR stream keeps it. The modalities disagree on what matters, disagreement uncertainty.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-uav-fig4-rgb.png" alt="Visible RGB frame in haze: the drone is a faint smudge" loading="lazy">
+        <img src="assets/img/project-uav-fig4-ir.png" alt="Infrared frame in haze: the drone as a bright blob" loading="lazy" style="margin-top:0.6rem">
+        <figcaption>Fog-like conditions (FM): RGB contrast collapses, thermal still pops. Corruptions like these are applied on top of the dataset's own adverse tags in the ablations.</figcaption>
+      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>

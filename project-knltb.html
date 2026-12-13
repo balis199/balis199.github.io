@@ -75,6 +75,10 @@
       <div class="bio reveal">
         <p>Four sprints, each a small project with its own end product. Sprint 1: map the Hawkeye structure (events, ball trajectory, ball position, player position, summary) and compute the simple parameters as dataframes, checking computed distance against Hawkeye's own. Sprint 2: the complex parameters, especially change of direction, detected as the difference between the mean velocity vectors before and after each point, with thresholds on speed and angle tuned against video and discussed with a coach; distance-to-stroke switched to event data after hit positions gave impossible values up to 20 m. Sprint 3: package design following the KNLTB medallion structure (bronze raw JSON, silver dataframes, gold dashboard tables in SQL), with a hawkeye submap and a matchdata submap so other measurement systems can be added, written PEP8-clean. Sprint 4: the final package, logic from sprints 1 and 2 in the structure of sprint 3.</p>
       </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-knltb-fig4.png" alt="Medallion architecture diagram: raw JSON to bronze, silver dataframes, gold dashboard tables in SQL" loading="lazy">
+        <figcaption>The medallion dataflow the package was designed around: bronze raw Hawkeye JSON, silver dataframes, gold dashboard-ready tables in SQL.</figcaption>
+      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
@@ -88,6 +92,10 @@
       <figure class="figure reveal">
         <img src="assets/img/project-knltb-fig3.png" alt="Heatmap-styled working dataframe of the package during development" loading="lazy">
         <figcaption>The working dataframe during development, heatmap-styled to inspect metrics per point; position, speed and acceleration plots like these were used to define and tune COD detection against video.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-knltb-fig5.png" alt="Calculated covered distance per sequence versus the distance Hawkeye itself reports" loading="lazy">
+        <figcaption>Sprint 1 validation: self-computed covered distance per sequence against the distance Hawkeye reports, they match.</figcaption>
       </figure>
     </section>
     <section class="section">

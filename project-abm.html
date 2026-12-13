@@ -75,6 +75,10 @@
       <div class="bio reveal">
         <p>A 40x40 torus grid with home and away fans and police, built with Mesa. Fans move if unhappy, i.e. when the fraction of same-team fans in their neighborhood is below the similarity threshold (Schelling). When opposing fans are nearby, each pair plays a hawk-dove game through a logit choice: the probability of playing hawk depends on the expected payoff from friend fans (the win side) minus the cost C, scaled by logit beta. Fight urge is aggressiveness times perceived win probability minus perceived arrest probability, and fighting starts above the fight threshold; police arrest fighters within their vision radius. One-factor-at-a-time scans and Sobol sensitivity analysis on large cluster runs mapped the parameter space.</p>
       </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-abm-fig5.png" alt="Time series of two simulation runs, low vs high similarity threshold" loading="lazy">
+        <figcaption>Two runs side by side: similarity threshold 0.4 segregates the crowd (low entropy, few moves, few fights), 0.8 stays mixed (high entropy, many moves, spiky fighting).</figcaption>
+      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
@@ -92,6 +96,10 @@
       <figure class="figure reveal">
         <img src="assets/img/project-abm-fig4.png" alt="Sobol sensitivity indices for fighting fraction" loading="lazy">
         <figcaption>Sobol indices for fighting fraction: here the fight threshold dominates (S1 ~0.50, ST ~0.65), similarity threshold is minor. The dominant parameter flips with the outcome.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-abm-fig6.png" alt="Mean fighting fraction versus home fraction, peaking at 50/50" loading="lazy">
+        <figcaption>OFAT scan over the home/away split: fighting peaks at a balanced 50/50 crowd and drops toward one-sided crowds.</figcaption>
       </figure>
     </section>
     <section class="section">

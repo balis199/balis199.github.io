@@ -75,6 +75,14 @@
       <div class="bio reveal">
         <p>CUB-200-2011 with 200 classes, split into 3,140 train and 786 validation images, with per-class counts ranging from 4 to 28 in the train split. Pretrained backbones (ResNet-50, EfficientNet, SqueezeNet, Swin) were fine-tuned in PyTorch/Hugging Face. Custom augmentations (rotate, flip, brighten, noise, cutmix and more) were added and removed one at a time to isolate their effect. The training set was balanced to 100 images per class (20,000 total), and models trained with different seeds were compared on prediction distributions and disagreement to find the hard samples.</p>
       </div>
+      <figure class="figure reveal">
+        <img src="assets/img/project-aml-fig5.jpg" alt="Original photo of a bird on a branch" loading="lazy">
+        <figcaption>The original training image...</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-aml-fig6.jpg" alt="The same bird image with a cutmix patch pasted into the center" loading="lazy">
+        <figcaption>...and the same image after cutmix, one of the augmentations tested one at a time.</figcaption>
+      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
@@ -88,6 +96,10 @@
       <figure class="figure reveal">
         <img src="assets/img/project-aml-fig3.png" alt="Prediction distribution per seed over 200 classes" loading="lazy">
         <figcaption>Prediction distribution per seed: every seed produces a broad, spiky distribution with no shared dominant class, showing high seed-to-seed variability.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="assets/img/project-aml-fig4.png" alt="Histogram of seed agreement per sample" loading="lazy">
+        <figcaption>Seed agreement per sample: most samples are agreed on by only ~20% of seeds; only ~150 reach full agreement, those are the genuinely hard images.</figcaption>
       </figure>
     </section>
     <section class="section">
