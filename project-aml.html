@@ -43,12 +43,12 @@
     <header class="page-head">
       <p class="kicker reveal">Project 05</p>
       <h1 class="giant reveal">Feathers in Focus (Applied ML)</h1>
-      <p class="reveal">Group project for the Applied Machine Learning course (UvA): bird-species classification on CUB-200-2011 (200 classes), built from scratch with multiple CNN architectures trained per architecture with different seeds, then combined by voting, plus augmentation and class-balancing experiments.</p>
+      <p class="reveal">Group project for the Applied Machine Learning course (UvA): bird-species classification on CUB-200-2011 (200 classes) with CNNs built and trained from scratch over multiple seeds, combined by multivoting and by a learned MLP on the concatenated logits, against pretrained baselines, plus augmentation and class-balancing experiments.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">PyTorch</span>
           <span class="tag">CNN from scratch</span>
-          <span class="tag">Multiple backbones</span>
-          <span class="tag">Seed voting</span>
+          <span class="tag">7-seed ensemble</span>
+          <span class="tag">Multivoting + MLP fusion</span>
           <span class="tag">Augmentation</span>
           <span class="tag">Class imbalance</span>
       </div>
@@ -58,7 +58,7 @@
       <div class="project-bg" style="background-image: url('assets/img/ml.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Feathers in Focus tackled fine-grained bird-species classification on CUB-200-2011, 200 species. Instead of one model, the group trained multiple CNN architectures (ResNet, EfficientNet, SqueezeNet, Swin), each several times with different seeds, and combined their predictions by voting to see whether the ensemble beats any single model. On top of that, the group ran controlled experiments: which augmentations help when added or removed one at a time, and how balancing the training set to 100 images per class changes both accuracy and where the models disagree.</p>
+        <p>Feathers in Focus tackled fine-grained bird-species classification on CUB-200-2011, 200 species. The core was our own CNN built from scratch (residual blocks with squeeze-excitation), trained 7 times with different seeds. Those 7 models were then combined two ways: multivoting over their predicted labels, and a learned fusion, an MLP (single linear layer) on the concatenated 200-logit vectors of all 7 models. Pretrained ResNet/EfficientNet/Swin fine-tunes served as baselines. On top of that, controlled experiments: which augmentations help when added or removed one at a time, and how balancing the training set to 100 images per class changes accuracy and model agreement.</p>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-aml-fig1.png" alt="Best validation accuracy as augmentations are added one at a time" loading="lazy">
@@ -68,13 +68,13 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
       <div class="bio reveal">
-        <p>Fine-grained bird classification is a hard vision problem: 200 species that differ only in subtle details, and only ~30 images per class. The question was whether an ensemble of several independently trained models, combined by voting, beats a single model, and which data choices, augmentations and class balancing actually move accuracy on such a fine-grained task.</p>
+        <p>Fine-grained bird classification is a hard vision problem: 200 species that differ only in subtle details, and only ~30 images per class. The question was whether a small CNN trained from scratch can compete with large pretrained models, and whether combining several seed-runs of it, by vote or by a learned fusion, beats a single run. Which data choices, augmentations and class balancing move accuracy was the second question.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>CUB-200-2011 with 200 classes, split into 3,140 train and 786 validation images, with per-class counts from 4 to 28 in the train split. Four CNN backbones (ResNet-50, EfficientNet, SqueezeNet, Swin) were trained in PyTorch/Hugging Face, each with multiple seeds, some with frozen backbones and some fully unfrozen, and their predictions were combined by majority voting into an ensemble. Custom augmentations (rotate, flip, brighten, noise, cutmix and more) were added and removed one at a time to isolate their effect, and the training set was balanced to 100 images per class (20,000 total). Seed-to-seed disagreement was analyzed to find the hard samples and to see what the vote resolves.</p>
+        <p>CUB-200-2011 with 200 classes, split into 3,140 train and 786 validation images, per-class counts from 4 to 28 in the train split. In PyTorch the group designed its own CNN from scratch (5 residual stages with squeeze-excitation blocks, global average pooling, dropout head) and trained it 7 times with seeds 3 to 9 on the augmented, balanced set. The 7 runs were combined by (a) multivoting, the mode of the 7 predicted labels per test image, and (b) a fusion MLP: a trainable linear layer on the concatenated 200-logit outputs of all 7 frozen models. Baselines: pretrained ResNet-50, EfficientNet, SqueezeNet and Swin, frozen or unfrozen. Custom augmentations (rotate, flip, brighten, noise, cutmix and more) were added and removed one at a time; the training set was balanced to 100 images per class (20,000 total). Seed-to-seed disagreement was analyzed to see which samples the vote has to resolve.</p>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-aml-fig5.jpg" alt="Original photo of a bird on a branch" loading="lazy">
@@ -88,7 +88,7 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>Per-architecture validation accuracy: EfficientNetV2-s 0.79, SwinV2-t 0.77, EfficientNet-B0 0.71, ResNet-50 (frozen) 0.67, SqueezeNet 0.47 to 0.51, so unfreezing all layers with augmentations and a balanced set won per model. Adding augmentations one at a time had a measurable but non-monotonic effect. Balancing to 100 images per class changed both the class distribution and how models spread their predictions. The seed analysis is what feeds the vote: most samples are agreed on by only ~20% of seeds and only ~150 by all of them, so the ensemble vote matters exactly on those ambiguous samples.</p>
+        <p>Baselines: EfficientNetV2-s 0.79, SwinV2-t 0.77, EfficientNet-B0 0.71, ResNet-50 (frozen) 0.67, SqueezeNet 0.47 to 0.51 validation accuracy, so the pretrained models with augmentation and a balanced set were the strong reference. The own from-scratch CNN reached ~13 to 23% per architecture variant on the same setup, far below, but with a fraction of the FLOPs (the group compared this explicitly). Combining the 7 seeds by multivoting or the fusion MLP improved over the single-seed runs. Augmentations added one at a time had a measurable but non-monotonic effect; balancing to 100 images per class changed both the class distribution and how models spread predictions. The seed analysis feeds the vote: most samples are agreed on by only ~20% of seeds, only ~150 by all of them, so the ensemble matters exactly on the ambiguous samples.</p>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-aml-fig2.png" alt="Predicted label frequencies of the current model versus the baseline model" loading="lazy">
@@ -106,13 +106,13 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>Training several architectures per seed and combining them by vote is a solid setup for 200-class bird classification; the best single model reached 0.79 validation accuracy. Augmentation and balancing choices measurably change accuracy and model agreement, and the disagreement analysis shows exactly which samples the vote has to resolve. With 200 classes, per-class accuracy stays the metric to watch rather than top-line accuracy alone.</p>
+        <p>A small CNN built from scratch plus a 7-seed ensemble (multivote or fusion MLP) is a coherent setup, but on 200 classes it does not beat fine-tuned pretrained models (0.79 vs ~0.2 for the from-scratch CNN), though at much lower compute. Augmentation and balancing choices measurably change accuracy and model agreement, and the disagreement analysis shows exactly which samples the vote resolves. With 200 classes, per-class accuracy stays the metric to watch rather than top-line accuracy alone.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
       <div class="bio reveal">
-        <p>Build several models instead of one: train each architecture with multiple seeds, combine by vote, and use the disagreement between them as a signal for hard samples. Change one thing at a time and measure; ablating single augmentations teaches more than big combined changes. In a group project, a clear division of work keeps the notebooks, models and report consistent.</p>
+        <p>Build the model yourself and train it several times with different seeds; combine the runs by vote or a learned fusion on the logits, and read the disagreement between seeds as a signal for hard samples. Pretrained models are the strong baseline on fine-grained tasks, but comparing FLOPs, not just accuracy, tells the full story. Change one thing at a time and measure. In a group project, a clear division of work keeps the notebooks, models and report consistent.</p>
       </div>
     </section>
     <section class="section">
