@@ -59,16 +59,6 @@
       <div class="bio reveal">
         <p>MSc thesis, still in progress: uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions. Single-modality detectors fail when their data stream is corrupted (weather, sensor failure), and prior uncertainty-aware fusion work never separated the uncertainty types, so this thesis corrupts and manipulates the datasets to create adverse and OOD conditions and tests absence, epistemic and disagreement uncertainty each by its own ablation. The data pipelines are built (Anti-UAV300 RGB-T frames indexed in SQLite with a PyTorch Dataset; MMAUD imported from Hugging Face), the fusion model, training loop and evaluation are the next steps.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-uav-fig1-rgb.png" alt="Visible RGB frame of a UAV against an overcast sky" loading="lazy">
-        <img src="assets/img/project-uav-fig1-ir.png" alt="Infrared frame of the same UAV as a bright hot blob" loading="lazy" style="margin-top:0.6rem">
-        <figcaption>One Anti-UAV300 sample, both modalities: the drone as a dark silhouette in RGB (top) and as a bright hot spot in thermal (bottom). Fusion is about combining these two views.</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-uav-fig2-rgb.png" alt="Visible RGB frame at night: nearly black except the drone's navigation lights" loading="lazy">
-        <img src="assets/img/project-uav-fig2-ir.png" alt="Infrared frame at night: the drone as a clean bright hot blob" loading="lazy" style="margin-top:0.6rem">
-        <figcaption>Low illumination: RGB is almost black except nav lights, thermal still shows the drone. This is the adverse condition the fusion must survive.</figcaption>
-      </figure>
       <div class="card-links reveal" style="margin-top:1rem">
           <a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a>
       </div>
