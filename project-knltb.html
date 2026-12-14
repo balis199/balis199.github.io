@@ -43,7 +43,7 @@
     <header class="page-head">
       <p class="kicker reveal">Project 03</p>
       <h1 class="giant reveal">intensitydata (KNLTB)</h1>
-      <p class="reveal">Internship at the Royal Dutch Tennis Federation (KNLTB): the intensitydata package, which turns raw Hawkeye match JSON into the eight workload and intensity parameters of the coach dashboard, stored in SQL.</p>
+      <p class="reveal">Internship at the Royal Dutch Tennis Federation (KNLTB): the intensitydata package that turns raw Hawkeye match JSON into the coach dashboard's intensity metrics, stored in SQL.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">Python</span>
           <span class="tag">pandas</span>
@@ -57,7 +57,7 @@
       <div class="project-bg" style="background-image: url('assets/img/tennis.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Data plays a growing role in sport, but during matches it is less obvious: a tennis match varies strongly in duration and intensity with the game. Hawkeye tracks ball and player positions and events for the whole match, but the raw JSON network is unusable directly. A previous intern (Huisken, 2024) had designed a coach dashboard around eight external-load parameters. This internship built intensitydata, a Python package that filters and computes those parameters from the raw data into SQL, feeding a working dashboard. Main question: how do you design a Python package that processes raw Hawkeye data into intensity parameters?</p>
+        <p>A previous intern (Huisken, 2024) had designed a coach dashboard around eight external-load parameters, but the raw Hawkeye match JSON behind them was unusable directly. This internship built intensitydata, a Python package that filters and computes those parameters from the raw data into SQL, feeding the dashboard prototype. Main question: how do you design a Python package that processes raw Hawkeye data into intensity parameters?</p>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-knltb-fig1.png" alt="Player trajectory with detected changes of direction overlaid on a broadcast still of the match" loading="lazy">
@@ -67,41 +67,61 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
       <div class="bio reveal">
-        <p>Coaches of top players tune training programs on workload, but during matches that is hard to judge. External load, distance covered, sprint speed, number of strokes, can be mapped from Hawkeye data, and that lets coaches fine-tune training intensity and volume to the player's needs. The raw Hawkeye JSON, a large network of files per rally, is far too raw to read directly.</p>
+        <p>Coaches of top players tune training programs on workload, and the KNLTB monitors planned versus experienced training load, but during matches that is hard to judge: a match varies strongly in duration and intensity with the game. External load, distance covered, sprint speed, number of strokes, can be mapped from Hawkeye data, and that lets coaches fine-tune training intensity and volume to the player's needs. The raw Hawkeye JSON, a large network of files per rally across five themes (events, ball trajectory, ball position, player position, summary), is far too raw to read directly.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>Four sprints, each a small project with its own end product. Sprint 1: map the Hawkeye structure (events, ball trajectory, ball position, player position, summary) and compute the simple parameters as dataframes, checking computed distance against Hawkeye's own. Sprint 2: the complex parameters, especially change of direction, detected as the difference between the mean velocity vectors before and after each point, with thresholds on speed and angle tuned against video and discussed with a coach; distance-to-stroke switched to event data after hit positions gave impossible values up to 20 m. Sprint 3: package design following the KNLTB medallion structure (bronze raw JSON, silver dataframes, gold dashboard tables in SQL), with a hawkeye submap and a matchdata submap so other measurement systems can be added, written PEP8-clean. Sprint 4: the final package, logic from sprints 1 and 2 in the structure of sprint 3.</p>
+        <p>The project ran in four sprints, each with its own end product.</p>
+        <p>Sprint 1 mapped the Hawkeye structure (five themes, one JSON file per sequence) and computed the simple parameters as dataframes, checking distance against Hawkeye's own. Sprint 2 handled the complex parameters: change of direction from the difference between mean velocity vectors before and after each point, plus speed and angle thresholds tuned against video with a coach; distance-to-stroke switched to event data after impossible hit positions.</p>
+        <p>Sprint 3 designed the package around the KNLTB medallion structure, with hawkeye and matchdata subfolders for other measurement systems, in PEP 8 style. Sprint 4 assembled the final package: logic of sprints 1 and 2 in the structure of sprint 3.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-knltb-fig4.png" alt="Medallion architecture diagram: raw JSON to bronze, silver dataframes, gold dashboard tables in SQL" loading="lazy">
-        <figcaption>The medallion dataflow the package was designed around: bronze raw Hawkeye JSON, silver dataframes, gold dashboard-ready tables in SQL.</figcaption>
-      </figure>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig4.png" alt="Medallion architecture diagram: raw JSON to bronze, silver dataframes, gold dashboard tables in SQL" loading="lazy">
+          <figcaption>The medallion dataflow the package was designed around: bronze raw Hawkeye JSON, silver dataframes, gold dashboard-ready tables in SQL.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig8.png" alt="Final folder structure of the intensitydata package with hawkeye and matchdata subfolders" loading="lazy">
+          <figcaption>Final package folder structure: a hawkeye subfolder and a matchdata subfolder, so other measurement systems can be added the same way.</figcaption>
+        </figure>
+      </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>All eight parameters are computed per point and exported for the dashboard prototype: change of direction, covered distance, distance per speed zone, direction of movement (spiderweb), distance to stroke, number of serves, work-to-rest ratio and effective playing time. The COD detections were validated frame by frame against the match video.</p>
+        <p>All eight parameters are computed and exported for the dashboard prototype: change of direction, covered distance, distance per speed zone, direction of movement (spiderweb), distance to stroke, number of serves, work-to-rest ratio and effective playing time. Self-computed distance matched the distance Hawkeye itself reports, and the COD detections were validated frame by frame against the match video.</p>
+      </div>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig3.png" alt="Dataframe output of the sprint 1 final script with the simple parameters per sequence" loading="lazy">
+          <figcaption>The sprint 1 end product: all simple parameters in one dataframe, exportable to Excel.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig5.png" alt="Calculated covered distance per sequence versus the distance Hawkeye itself reports" loading="lazy">
+          <figcaption>Sprint 1 validation: self-computed covered distance per sequence against the distance Hawkeye reports, they match.</figcaption>
+        </figure>
+      </div>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig9.png" alt="Player position on court with speed in m/s and acceleration in m/s squared plotted underneath" loading="lazy">
+          <figcaption>Player position on court per rally with speed (blue, m/s) and acceleration (green, m/s2) underneath, inspected to define COD detection.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-knltb-fig10.png" alt="Diagram of change-of-direction detection as subtraction of the mean velocity vectors before and after a point" loading="lazy">
+          <figcaption>COD detection: the difference between the mean velocity vectors before and after a point, combined with thresholds on minimum speed and minimum angle change, tuned against video.</figcaption>
+        </figure>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-knltb-fig2.png" alt="Per-point intensity metrics table for one match as exported by the package" loading="lazy">
         <figcaption>Per-point intensity parameters for match MS018 (M. Raonic), as exported by the package for SQL and the dashboard prototype.</figcaption>
       </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-knltb-fig3.png" alt="Heatmap-styled working dataframe of the package during development" loading="lazy">
-        <figcaption>The working dataframe during development, heatmap-styled to inspect metrics per point; position, speed and acceleration plots like these were used to define and tune COD detection against video.</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-knltb-fig5.png" alt="Calculated covered distance per sequence versus the distance Hawkeye itself reports" loading="lazy">
-        <figcaption>Sprint 1 validation: self-computed covered distance per sequence against the distance Hawkeye reports, they match.</figcaption>
-      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>The package meets the requirements and is in use at the KNLTB, ready for further development. The coach review suggested stricter COD thresholds (only the most intense CODs should count), a small change that still needs re-validation against video. Recommended next step: automate the whole flow with a pipeline.</p>
+        <p>The package met all requirements and a working dashboard prototype was reached; at the end of the internship it was left with the KNLTB for further development. The coach review suggested stricter COD thresholds (only the most intense CODs should count), a small change that still needs re-validation against video. Recommended next step: automate the whole flow with a pipeline.</p>
       </div>
     </section>
     <section class="section">

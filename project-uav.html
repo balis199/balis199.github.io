@@ -43,7 +43,7 @@
     <header class="page-head">
       <p class="kicker reveal">Project 01</p>
       <h1 class="giant reveal">UA-MM-fusion UAV detection <span class="wip">work in progress</span></h1>
-      <p class="reveal">MSc thesis: uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions. Still a WIP: the data pipeline is done, the fusion model, training loop and evaluation are the next steps.</p>
+      <p class="reveal">MSc thesis (UvA), work in progress: uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">Python</span>
           <span class="tag">PyTorch</span>
@@ -56,10 +56,27 @@
 
     <section class="section project-section">
       <div class="project-bg" style="background-image: url('assets/img/uav.svg')" aria-hidden="true"></div>
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>MSc thesis, still in progress: uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions. Single-modality detectors fail when their data stream is corrupted (weather, sensor failure), and prior uncertainty-aware fusion work never separated the uncertainty types, so this thesis corrupts and manipulates the datasets to create adverse and OOD conditions and tests absence, epistemic and disagreement uncertainty each by its own ablation. The data pipelines are built (Anti-UAV300 RGB-T frames indexed in SQLite with a PyTorch Dataset; MMAUD imported from Hugging Face), the fusion model, training loop and evaluation are the next steps.</p>
+        <p>Single-modality UAV detectors degrade when their data stream is corrupted or out of distribution. This thesis fuses multiple sensor modalities with explicit uncertainty estimates and tests each uncertainty type (absence, epistemic, disagreement) through its own data-corruption ablation on the Anti-UAV300 and MMAUD datasets.</p>
       </div>
-      <div class="card-links reveal" style="margin-top:1rem">
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
+      <div class="bio reveal">
+        <p>UAV detection matters for security monitoring around airports and critical infrastructure. Fusion across modalities is the proposed robustness fix. Uncertainty comes in three types here: absence (information missing or disrupted), epistemic (never seen before) and disagreement (conflicting modalities). Prior uncertainty-aware fusion work did not isolate these types in its experiments, so their separate effects are still unknown.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
+      <div class="bio reveal">
+        <p>Built so far: the Anti-UAV300 pipeline (318 paired RGB/thermal sequences cut into per-frame images and indexed in SQLite with ground-truth boxes, drone flags and adverse-condition tags; 29,727 frames per modality), a PyTorch Dataset of aligned frame pairs, and a datasette browser; MMAUD is imported from Hugging Face with a rosbag replay viewer. RGB/IR pixel alignment was explored and ruled out (the two modalities' own ground-truth boxes disagree), so the direction is unaligned fusion.</p>
+        <p>Planned: per-modality expert detectors with uncertainty heads (evidential classification, Gaussian localization) plus a fusion stage, evaluated on Anti-UAV300 (2D detection) and MMAUD (3D localization, radar excluded for scope), with corruption ablations per uncertainty type, scored on detection (mAP, AP@0.5, IoU), 3D localization error (APE), calibration (ECE) and clean-vs-corrupt separability (AUROC). No fusion model, training loop or evaluation exists yet.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</h2>
+      <div class="card-links reveal">
           <a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a>
       </div>
       <p class="more-link reveal"><a href="projects.html">&lt;- All projects</a></p>

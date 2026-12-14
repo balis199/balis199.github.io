@@ -43,7 +43,7 @@
     <header class="page-head">
       <p class="kicker reveal">Project 06</p>
       <h1 class="giant reveal">Football riots: agent-based modeling</h1>
-      <p class="reveal">Group project for the Agent-Based Modelling course (UvA): an agent-based comparison of strategies for mitigating football riots, combining Schelling segregation with Epstein &amp; Axtell civil violence dynamics and a logit hawk-dove decision game.</p>
+      <p class="reveal">Group project for the Agent-Based Modelling course (UvA): an abstract agent-based sensitivity study of football-riot crowd dynamics, combining Schelling segregation with Epstein &amp; Axtell civil violence and a logit hawk-dove decision game.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">Python</span>
           <span class="tag">ABM</span>
@@ -57,61 +57,47 @@
       <div class="project-bg" style="background-image: url('assets/img/abm.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Research question: does separation or normalization reduce football riot behaviour more effectively? Riots are non-linear patterns emerging from local interactions between heterogeneous fans, so the model combines Schelling segregation, where home and away fans move if not enough same-team fans are in their Moore neighborhood, with Epstein &amp; Axtell civil violence dynamics: fans have a chance to fight based on perceived arrest probability, perceived win probability and a logit hawk-dove game, and police arrest fighting fans. This integrated model lets us safely compare separation vs normalization and police deployment strategies without real-world risks. OFAT sweeps, EDA and Sobol sensitivity analysis on large simulation runs then mapped which parameters drive fighting and spatial patterns.</p>
+        <p>Research question: how do separation and normalization of a crowd change riot behaviour in simulation? Riots are non-linear patterns emerging from local interactions between fans, so we built a Mesa agent-based model combining Schelling-style relocation (fans move when unhappy with their neighborhood) with Epstein &amp; Axtell-style violence dynamics, where encounters between opposing fans are decided by a probabilistic logit hawk-dove game and police presence acts as a deterrent. We then ran a Sobol sensitivity analysis over 15,360 simulation runs (5 seeds x 3,072 parameter samples), with mean fighting fraction and normalized spatial entropy as outcomes.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig1.png" alt="Heatmap of mean fighting fraction over similarity threshold and fight threshold" loading="lazy">
-        <figcaption>Mean fighting fraction over similarity threshold (x) and fight threshold (y), with the actual Sobol sample points overlaid: fighting concentrates at high similarity and low fight threshold.</figcaption>
-      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
       <div class="bio reveal">
-        <p>Crowd violence emerges from simple individual rules, and real experiments with riots are impossible. An agent-based model lets us safely compare intervention strategies, separation vs normalization and police deployment, before trying them in the real world.</p>
+        <p>Crowd violence emerges from simple individual rules, and controlled real-world experiments with riots are impossible. An agent-based model is a safe sandbox to compare intervention types in simulation. We assembled the model from two classic models plus our own decision game, so each ingredient stays interpretable.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>A 40x40 torus grid with home and away fans and police, built with Mesa. Fans move if unhappy, i.e. when the fraction of same-team fans in their neighborhood is below the similarity threshold (Schelling). When opposing fans are nearby, each pair plays a hawk-dove game through a logit choice: the probability of playing hawk depends on the expected payoff from friend fans (the win side) minus the cost C, scaled by logit beta. Fight urge is aggressiveness times perceived win probability minus perceived arrest probability, and fighting starts above the fight threshold; police arrest fighters within their vision radius. One-factor-at-a-time scans and Sobol sensitivity analysis on large cluster runs mapped the parameter space.</p>
+        <p>Home and away fans and police agents live on a 40x40 torus grid in Mesa. Fans relocate when the share of same-team fans around them drops below their similarity threshold (Schelling). When opposing fans meet, a logit hawk-dove game decides probabilistically whether a confrontation escalates, with perceived win chances, a cost of fighting and the local police presence as inputs. For analysis we sampled four parameters with Sobol (similarity threshold, fight threshold, hawk-dove cost, police density) over 15,360 runs and measured mean fighting fraction and spatial entropy (0 = segregated, 1 = mixed).</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig5.png" alt="Time series of two simulation runs, low vs high similarity threshold" loading="lazy">
-        <figcaption>Two runs side by side: similarity threshold 0.4 segregates the crowd (low entropy, few moves, few fights), 0.8 stays mixed (high entropy, many moves, spiky fighting).</figcaption>
-      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>Simple rules yield self-organized riot patterns. Both the similarity threshold and the cost C have non-linear relations to the amount of fighting. Random separations (similarity threshold below 0.1 or above 0.5) combined with a low fight threshold produce the most fighting. Answer to the research question: interventions targeting individual aggression outperform spatial separation alone, but segregation has a significant interaction effect: in this model segregation helps prevent fights. Fight threshold is the dominant driver of fighting (highest Sobol S1 and ST); similarity threshold mostly yields interaction effects, and it dominates spatial entropy.</p>
+        <p>Sobol sensitivity: the similarity threshold dominates spatial entropy (S1 0.75, ST 0.87); the fight threshold dominates fighting (S1 0.50, ST 0.66). Hawk-dove cost and police density act mostly through interactions, and the first-order indices sum to 0.81 and 0.77, so a fifth of output variance is interaction. What transfers: the qualitative finding that different parameters drive different outcomes. What does not: exact rankings or any real-world prescription; the model is not validated against real crowds.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig2.png" alt="Spatial entropy and fighting fraction versus similarity threshold" loading="lazy">
-        <figcaption>Spatial entropy (blue, 0 = segregated, 1 = mixed) and mean fighting fraction (red) versus similarity threshold: fighting is U-shaped with its minimum near the most segregated point (sim ~0.31).</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig3.png" alt="Sobol sensitivity indices for spatial entropy" loading="lazy">
-        <figcaption>Sobol first-order (S1) and total (ST) indices for spatial entropy: similarity threshold dominates (~0.75 / ~0.87).</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig4.png" alt="Sobol sensitivity indices for fighting fraction" loading="lazy">
-        <figcaption>Sobol indices for fighting fraction: here the fight threshold dominates (S1 ~0.50, ST ~0.65), similarity threshold is minor. The dominant parameter flips with the outcome.</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-abm-fig6.png" alt="Mean fighting fraction versus home fraction, peaking at 50/50" loading="lazy">
-        <figcaption>OFAT scan over the home/away split: fighting peaks at a balanced 50/50 crowd and drops toward one-sided crowds.</figcaption>
-      </figure>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-abm-fig3.png" alt="Sobol sensitivity indices for spatial entropy" loading="lazy">
+          <figcaption>Sobol indices for spatial entropy: the similarity threshold dominates (S1 0.75, ST 0.87).</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-abm-fig4.png" alt="Sobol sensitivity indices for fighting fraction" loading="lazy">
+          <figcaption>Fighting fraction: the fight threshold dominates (S1 0.50, ST 0.66); the pair shows the dominant parameter flips with the outcome.</figcaption>
+        </figure>
+      </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>Simple agent rules produce emergent riot dynamics, and the logit decision makes agent behavior probabilistic and tunable. The simulations show intervention effects, but ABMs are hard to validate against reality, so treat the rankings as hypotheses, not predictions.</p>
+        <p>Simple agent rules produce emergent crowd-level patterns. In this model the dominant parameter flips with the outcome measured, and interactions are substantial. Treat the results as hypotheses about mechanisms in an abstract simulation, not predictions about real crowds.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
       <div class="bio reveal">
-        <p>Emergence is real: crowd-level patterns appear from individual rules. Sobol analysis is worth it for ABMs with many parameters, and clear interaction effects show up in all parameters tested. Vectorizing the model made the large Snellius runs feasible, and dividing roles (model, EDA, vectorization, cluster runs) kept the group project moving.</p>
+        <p>Emergence is real: crowd-level patterns appear from individual rules. Sobol analysis pays off when a model has several parameters. Vectorizing the model made the large cluster runs feasible, and dividing roles (model, analysis, vectorization, cluster runs) kept the group project moving.</p>
       </div>
     </section>
     <section class="section">

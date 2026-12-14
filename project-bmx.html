@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>BMX frontflip analysis (USPC) | Mark Schuddeboom</title>
-  <meta name="description" content="Internship project at USPC Eindhoven by Mark Schuddeboom: which Movella DOT IMU variables influence BMX frontflip jump height, with high-speed video and a comparison dashboard.">
+  <meta name="description" content="Internship project at USPC Eindhoven by Mark Schuddeboom: which Movella DOT IMU variables relate to BMX frontflip jump height, with high-speed video and a comparison tool.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@
     <header class="page-head">
       <p class="kicker reveal">Project 04</p>
       <h1 class="giant reveal">BMX frontflip analysis (USPC)</h1>
-      <p class="reveal">Internship at the Urban Sport Performance Center (USPC), Eindhoven, written up as a paper: which Movella DOT IMU variables influence the jump height of a BMX frontflip? A custom Python tool syncs motion data with high-speed video to compare runs side by side.</p>
+      <p class="reveal">Internship at the Urban Sport Performance Center (USPC), Eindhoven, written up as a paper: frontflip technique in BMX, measured with Movella DOT IMUs and high-speed video.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">Movella DOT</span>
           <span class="tag">IMU</span>
@@ -57,7 +57,7 @@
       <div class="project-bg" style="background-image: url('assets/img/bmx.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>BMX freestyle is judged on difficulty, amplitude, flow and execution, and riders themselves asked for video analysis and height or speed tracking. Earlier USPC research on backflips showed knee angle strongly affects execution. This internship asked which Movella DOT-measurable variables influence frontflip jump height. Two TeamNL riders at AREA51 wore five DOTs (upper arm, forearm, torso, thigh, shank) at 120 Hz while a 100 fps high-speed camera filmed perpendicular to the ramp; seven recordings, two of them pilots. The Movella DOTs Video Analyser, a custom Python tool, synchronizes the motion graphs with the video; Kinovea measured jump height from 1 m tape marks. Knee and torso angle turned out to be the crucial variables, with clear technique differences between low and high frontflips.</p>
+        <p>This internship at the USPC asked which Movella DOT-measurable variables relate to frontflip jump height in BMX. Two TeamNL riders at AREA51 wore five DOTs at 120 Hz while a 100 fps camera filmed the ramp; seven recordings, two of them pilots. Low and high frontflips showed different knee and torso angle patterns across takeoff, compression and rotation control.</p>
       </div>
       <figure class="figure reveal">
         <img src="assets/img/project-bmx-fig1.png" alt="High-speed video frame with Kinovea measurement grid, jump height 3.4 m above the ramp" loading="lazy">
@@ -67,22 +67,25 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
       <div class="bio reveal">
-        <p>BMX freestyle is rising as a mainstream urban sport (X Games, Olympics) and is judged on amplitude, flow and execution. A USPC needs study among urban athletes showed riders are open to technology: most of all video they can watch back, and systems that track performance, height or speed. Jump height is the measurable proxy for performance. Earlier USPC research on backflips (Beelen, 2018) found deviating knee angles in poorly rated flips, and riders report large technique variation in frontflips, likely affecting jump height. Approach speed cannot simply be raised without changing technique, or the landing suffers.</p>
+        <p>BMX freestyle is judged on difficulty, amplitude, flow, execution and more, and a USPC needs study among urban athletes (Werrelmann, 2018) showed riders are open to technology: most of all video to watch back, and systems that track height or speed. Earlier USPC research on backflips (Beelen, 2018) found deviating knee angles in poorly rated flips. In interviews, riders reported large technique variation in frontflips, likely related to jump height, the measurable proxy for performance.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>Ten weeks were narrowed to one question: frontflip jump height. Five synchronized Movella DOTs at 120 Hz plus a high-speed camera at 100 fps, placed perpendicular to the rightmost ramp (with airbag), 1 m tape marks for calibration, and a phone filming from the other side. Riders stood still for 5 s to calibrate the sensors, then performed a frontflip; one rider repeated five times, plus two pilot recordings. The Movella DOTs Video Analyser, a custom Python tool, overlays the knee and torso angle graphs of two attempts with the synced video frames; jump height per attempt was measured in Kinovea. Joint angles were computed from Euler angles, which broke down for the elbow because the arm rotates around multiple axes at once; quaternions would be needed there.</p>
+        <p>Five synchronized Movella DOTs at 120 Hz (upper arm, forearm, torso, thigh, shank), a 100 fps camera perpendicular to the ramp with 1 m tape marks, and a phone from the other side. Riders stood still 5 s to calibrate, then performed a frontflip; one rider repeated five times, plus two pilots without camera footage.</p>
+        <p>The custom Python tool (Movella DOTs Video Analyser) overlaid knee and torso angle graphs of two attempts with the synced video; Kinovea measured jump height per attempt from the tape marks. Joint angles came from Euler angles, which broke down for the elbow because the arm rotates around multiple axes at once.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-bmx-fig4.png" alt="BMX rider wearing the five Movella DOT sensors on arm, forearm, torso, thigh and shank" loading="lazy">
-        <figcaption>The rider with all five DOTs strapped on: upper arm, forearm, trunk, thigh and shank, recording at 120 Hz.</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-bmx-fig5.png" alt="High-speed camera on a tripod aimed perpendicular at the BMX ramp" loading="lazy">
-        <figcaption>The 100 fps camera on a tripod, aimed perpendicular to the ramp, with 1 m tape marks for calibration.</figcaption>
-      </figure>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig5.png" alt="High-speed camera on a tripod aimed perpendicular at the BMX ramp" loading="lazy">
+          <figcaption>The 100 fps camera on a tripod, aimed perpendicular to the ramp, with 1 m tape marks for calibration.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig4.png" alt="BMX rider wearing the five Movella DOT sensors on arm, forearm, torso, thigh and shank" loading="lazy">
+          <figcaption>The rider with all five DOTs strapped on: upper arm, forearm, torso, thigh and shank, recording joint angles at 120 Hz.</figcaption>
+        </figure>
+      </div>
       <figure class="figure reveal">
         <img src="assets/img/project-bmx-fig7.png" alt="The Movella DOTs Video Analyser tool with knee angle graph and two synced video panes" loading="lazy">
         <figcaption>The Movella DOTs Video Analyser: knee angle of two attempts overlaid, each synced to its video pane.</figcaption>
@@ -91,27 +94,39 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>Low frontflips (3.3 to 3.5 m) and high frontflips use different techniques in three phases. Takeoff: in a low flip the rider tucks early, hip and elbow flexing so the torso is already over the handlebars before leaving the ramp; in a high flip the body extends first, the torso moving upward as the ramp is left. Compression: the low flip flexes the knees in two steps to stay small and accelerate the rotation; the high flip compresses in one go. Rotation control: the low flip keeps the knees flexed as long as possible; the high flip extends them slowly after maximum flexion, since the extra airtime needs less tucking. Attempt 5 deviated in knee angle, resembled the low-flip graphs, and was the rider's lowest flip; he felt it was a worse attempt too.</p>
+        <p>Seven recordings: two pilot runs of a low frontflip and five measured attempts of a high frontflip at 3.3 to 3.5 m. Attempts 1 to 4 were consistent; attempt 5 deviated in knee angle, resembled the low-flip graphs and was the lowest (3.3 m, tied with attempt 1), and the rider felt it was a worse attempt too. Low and high frontflips showed different technique in three phases: takeoff (early tuck versus extending first), compression (two-step knee flexion versus one go), and rotation control (knees held flexed versus slowly extended after maximum flexion).</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-bmx-fig2.png" alt="Knee angle over time for two low frontflip attempts with synced video frames" loading="lazy">
-        <figcaption>Knee angle over time, low frontflip attempts 1 and 2 overlaid with synced video frames.</figcaption>
-      </figure>
-      <figure class="figure reveal">
-        <img src="assets/img/project-bmx-fig3.png" alt="Four-panel knee angle comparison of high frontflip attempts with synced video frames" loading="lazy">
-        <figcaption>Knee angle comparisons across high frontflip attempts, each paired with its video frame: consistent attempts 1 to 4, deviating attempt 5.</figcaption>
-      </figure>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig2.png" alt="Knee angle over time for two low frontflip attempts with synced video frames" loading="lazy">
+          <figcaption>Knee angle, low frontflip attempts 1 and 2, with synced video frames.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig3.png" alt="Four-panel knee angle comparison of high frontflip attempts with synced video frames" loading="lazy">
+          <figcaption>Knee angle, high frontflip attempts 1 to 4 (consistent) and 5 (deviating), with synced video frames.</figcaption>
+        </figure>
+      </div>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig9.png" alt="Knee angle at maximum extension, low frontflip attempt 2 versus high frontflip attempt 4" loading="lazy">
+          <figcaption>The takeoff dip in knee angle (maximum extension): low attempt 2 versus high attempt 4.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-bmx-fig10.png" alt="Torso angle at the start of the forward movement, low frontflip attempt 2 versus high frontflip attempt 4" loading="lazy">
+          <figcaption>Torso angle at the start of the forward movement: low attempt 2 versus high attempt 4.</figcaption>
+        </figure>
+      </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>Knee and torso angle are the most informative IMU variables for frontflip technique; elbow and hip angle looked promising on video but could not be computed reliably with Euler angles. With only seven recordings, two of them pilots (the USPC-rider relationship limited participation), the analysis stayed qualitative, but TeamNL received the findings well and uses them for high and low frontflip technique, and for teammates still learning the trick.</p>
+        <p>Knee and torso angle showed the clearest differences between low and high frontflips; elbow and hip angle looked promising on video but could not be computed reliably from Euler angles, where a quaternion-based computation would be needed for rotations around multiple axes. With only seven recordings, two of them pilots, the analysis stayed qualitative. The findings were presented to TeamNL at the end of the internship and received positively there.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
       <div class="bio reveal">
-        <p>Scoping a ten-week internship to a single trick made it feasible. IMUs work well in action sports when combined with video for syncing, and direct feedback to riders matters. I learned the limits of Euler angles for rotations; quaternions are the fix for tricks rotating around other axes.</p>
+        <p>Scoping a ten-week internship to a single trick made it feasible. IMUs work well in action sports when combined with video for syncing, and direct feedback to riders matters. Euler angles break down for rotations around multiple axes; a quaternion-based computation would be needed there.</p>
       </div>
     </section>
     <section class="section">
