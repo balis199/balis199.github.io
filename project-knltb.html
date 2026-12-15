@@ -79,19 +79,19 @@
       </div>
       <div class="figure-pair">
         <figure class="figure reveal">
-          <img src="assets/img/project-knltb-fig4.png" alt="Medallion architecture diagram: raw JSON to bronze, silver dataframes, gold dashboard tables in SQL" loading="lazy">
-          <figcaption>The medallion dataflow the package was designed around: bronze raw Hawkeye JSON, silver dataframes, gold dashboard-ready tables in SQL.</figcaption>
+          <img src="assets/img/project-knltb-fig4.jpg" alt="Final dataflowchart of the package: bronze raw JSON, silver dataframes via the get functions, gold dashboard tables via the calc functions" loading="lazy">
+          <figcaption>Final package dataflow: bronze raw Hawkeye JSON to silver dataframes to gold dashboard tables in SQL, following the KNLTB medallion structure.</figcaption>
         </figure>
         <figure class="figure reveal">
-          <img src="assets/img/project-knltb-fig8.png" alt="Final folder structure of the intensitydata package with hawkeye and matchdata subfolders" loading="lazy">
-          <figcaption>Final package folder structure: a hawkeye subfolder and a matchdata subfolder, so other measurement systems can be added the same way.</figcaption>
+          <img src="assets/img/project-knltb-fig8.jpg" alt="Final folder structure of the intensitydata package with hawkeyedata, matchdata and testing subfolders" loading="lazy">
+          <figcaption>Final package folder structure: hawkeyedata, matchdata and testing subfolders, so other measurement systems can be added the same way.</figcaption>
         </figure>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>All eight parameters are computed and exported for the dashboard prototype: change of direction, covered distance, distance per speed zone, direction of movement (spiderweb), distance to stroke, number of serves, work-to-rest ratio and effective playing time. Self-computed distance matched the distance Hawkeye itself reports, and the COD detections were validated frame by frame against the match video.</p>
+        <p>All eight parameters are computed and exported for the dashboard prototype: change of direction, covered distance, distance per speed zone, direction of movement (spiderweb), distance to stroke, number of serves, work-to-rest ratio and effective playing time. Self-computed distance matched the distance Hawkeye itself reports, and the COD detections were validated frame by frame against the match video. The dashboard prototype summarizes those point-level exports into match totals, speed zones and rally durations.</p>
       </div>
       <div class="figure-pair">
         <figure class="figure reveal">
@@ -121,13 +121,13 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>The package met all requirements and a working dashboard prototype was reached; at the end of the internship it was left with the KNLTB for further development. The coach review suggested stricter COD thresholds (only the most intense CODs should count), a small change that still needs re-validation against video. Recommended next step: automate the whole flow with a pipeline.</p>
+        <p>The package met all requirements and a working dashboard prototype was reached; at the end of the internship it was left with the KNLTB for further development. The coach review suggested stricter COD thresholds (only the most intense CODs should count, i.e. raising the minimum speed-change threshold), a small change that still needs re-validation against video. Recommended next step: automate the whole flow with a pipeline.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
       <div class="bio reveal">
-        <p>Real sports data is messy and definitions matter: what counts as a change of direction had to be agreed with a coach. Sprint working kept the project on track, though it leaves little room for out-of-the-box ideas. And knowing in advance there was not enough time for the full design-to-implementation process still produced a working package at the KNLTB, because the package was designed for handover and extension to other measurement systems.</p>
+        <p>Real sports data is messy and definitions matter: what counts as a change of direction had to be agreed with a coach. Sprint working kept the project on track, though it leaves little room for out-of-the-box ideas. And knowing in advance there was not enough time for the full design-to-implementation process still produced a working package at the KNLTB, because the package was designed for handover and extension to other measurement systems. Around the project I also joined KNLTB practice work (a test day and the youth NK) and helped fellow interns with Python.</p>
       </div>
     </section>
     <section class="section">

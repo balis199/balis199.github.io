@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>3D motion analysis of surfing | Mark Schuddeboom</title>
-  <meta name="description" content="BSc thesis by Mark Schuddeboom: validating Xsens MVN IMU data against OptiTrack on land, then a wavepool proof of concept for 3D surf motion analysis.">
+  <meta name="description" content="BSc thesis by Mark Schuddeboom: validating the Xsens MVN Awinda IMU suit against OptiTrack for surf movements on a surfskate, with a wavepool proof of concept at Rif010.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@
     <header class="page-head">
       <p class="kicker reveal">Project 02</p>
       <h1 class="giant reveal">3D motion analysis of surfing</h1>
-      <p class="reveal">BSc thesis in Human Movement Sciences: capturing surfing in full 3D with a wearable IMU suit instead of 2D video.</p>
+      <p class="reveal">BSc thesis in Bewegingstechnologie (De Haagse Hogeschool): validating the Xsens MVN Awinda IMU suit against OptiTrack for 3D surf movement analysis, plus a wavepool proof of concept at Rif010.</p>
       <div class="tags reveal" style="margin-top:1rem">
           <span class="tag">Xsens MVN</span>
           <span class="tag">OptiTrack</span>
@@ -57,59 +57,72 @@
       <div class="project-bg" style="background-image: url('assets/img/surf.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>In my BSc thesis I set out to quantify the full three-dimensional dynamics of surfing, which 2D video cannot show. I first validated the Xsens MVN IMU suit on land against OptiTrack, a passive marker motion-capture system. I then ran a proof of concept in a wavepool, a controlled setting that allows repeatable, realistic surf data.</p>
+        <p>In my BSc thesis I validated the Xsens MVN Awinda IMU suit (17 sensors) against the OptiTrack marker system for measuring 3D joint angles during simulated surf moves (bottom and top turns) on a surfskate, with five experienced surfskaters. Across ankle, knee and hip axes the signals agreed strongly: median cross-correlation 0.96, median RMSD 6.88°, and 3.09° after correcting for a systematic offset. Agreement was best in flexion and rotation axes and weaker in abduction and small-range-of-motion axes. I then ran a proof of concept in the Rif010 wavepool with a custom wetsuit: recording in the water only worked partially (standing phase), because the 2.45 GHz wireless link is severely attenuated by water.</p>
       </div>
       <figure class="figure reveal">
-        <img src="assets/img/project-surf-fig2.jpg" alt="Surfer riding a clean green wave at the Rif010 wavepool, other surfers waiting in the foreground" loading="lazy">
-        <figcaption>A session at the Rif010 wavepool in Rotterdam, the controlled setting of the proof of concept: repeatable, realistic waves that 2D video alone cannot quantify.</figcaption>
+        <img src="assets/img/project-surf-fig6.png" alt="Motion-capture avatar in Xsens MVN (left) tracking a surfer riding a wave in the Rif010 wavepool (right)" loading="lazy">
+        <figcaption>Proof of concept in the Rif010 wavepool (report figure 15): the Xsens MVN 2023.2 avatar (left) and the actual water measurement (right).</figcaption>
       </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why</h2>
       <div class="bio reveal">
-        <p>2D video is increasingly used in surf analysis, but it only shows what the camera sees. I wanted quantitative 3D insight into a ride, for coaches and scientists working on performance, training and injury prevention.</p>
+        <p>Surf analysis today is mostly 2D video, which cannot capture the complex 3D movements of a ride. Optical motion capture, the usual reference in sports labs, does not work in a wavepool: sunlight and waves disturb the infrared signals and can cover the markers. That is why I tested an IMU-based system, and validated it on land against OptiTrack before trying it in the water.</p>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>First I validated the Xsens MVN suit on land: a surfskate run measured simultaneously with the IMU suit and OptiTrack. Then I ran a proof of concept in the Rif010 wavepool in Rotterdam, with fixed camera and sensor positions so sessions are repeatable and realistic.</p>
+        <p>Five experienced surfskaters performed bottom and top turns (frontside and backside, five reps per side) on a surfskate course with three cones, recorded simultaneously by Xsens MVN Awinda (17 IMUs, 60 Hz) and OptiTrack Prime (37 markers, 240 Hz). In Python both signals were put in ISB XZY order, upsampled to 240 Hz, filtered at 20 Hz, synchronized on knee-flexion cross-correlation and cut to one cycle via hip Z-dips.</p>
+        <p>The wavepool proof of concept used a custom wetsuit with pockets for all 17 sensors, waterproofed with latex, and a measurement zone at the pool edge with beacon range, building up from entering the water to riding a wave.</p>
       </div>
       <div class="figure-pair">
         <figure class="figure reveal">
-          <img src="assets/img/project-surf-fig4.png" alt="Land validation setup: figure-8 surfskate course with OptiTrack and regular cameras" loading="lazy">
-          <figcaption>The land setup, where accuracy was validated: a figure-8 surfskate course measured simultaneously with the Xsens MVN suit and the OptiTrack cameras.</figcaption>
+          <img src="assets/img/project-surf-fig4.png" alt="Land validation setup in the motion lab: surfskate course with cones, recorded by Xsens MVN Awinda and OptiTrack" loading="lazy">
+          <figcaption>Land validation setup (report figure 2): surfskate turns around three cones, recorded simultaneously by Xsens MVN Awinda and OptiTrack Prime.</figcaption>
         </figure>
         <figure class="figure reveal">
-          <img src="assets/img/project-surf-fig1.png" alt="Site plan of the Rif010 wavepool with laptop, beacons, calibration spot, surfer route and camera marked" loading="lazy">
-          <figcaption>Wavepool site plan: Rif010 Rotterdam with laptop, beacons, calibration spot, surfer route and camera, where motion was recorded in the water.</figcaption>
+          <img src="assets/img/project-surf-fig1.png" alt="Site plan of the Rif010 wavepool with laptop and beacons, calibration spot, surfer route and camera marked" loading="lazy">
+          <figcaption>Wavepool setup at Rif010 (report figure 14): laptop and beacons at the pool edge, calibration spot, surfer route and camera.</figcaption>
         </figure>
       </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>What</h2>
       <div class="bio reveal">
-        <p>On land, the IMU-derived motion matched the OptiTrack reference, so the suit measures accurately in this setup. In the wavepool, the suit recorded full surf maneuvers; that shows the setup works on the water, while accuracy in the water still needs open-ocean validation. The wavepool's repeatable waves make measurements comparable across sessions.</p>
+        <p>Overall, median cross-correlation between Xsens and OptiTrack was 0.96 (IQR 0.07) and median RMSD 6.88° (IQR 5.66°), dropping to 3.09° (IQR 1.93°) after offset correction. Best agreement: flexion of knee and hip and rotation of hip and ankle (correlations above 0.90, corrected RMSD around 2.3 to 3.9°). Weaker: abduction and small-range-of-motion axes, such as back-leg hip abduction (correlation 0.87) and knee rotation (0.86 to 0.90). In the wavepool, full surf cycles were not registered consistently; only the standing phase produced usable angle data, so the water plots show recorded motion, not validated accuracy.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-surf-fig3.jpg" alt="Two surfers waiting with their boards at the edge of the urban wavepool" loading="lazy">
-        <figcaption>A proof-of-concept session at the urban wavepool in Rotterdam: repeatable, realistic waves.</figcaption>
-      </figure>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-surf-fig7.png" alt="Angle signal of Xsens MVN and OptiTrack overlapping closely for knee and hip flexion" loading="lazy">
+          <figcaption>Strongest agreement on land: knee and hip flexion, the two systems' angle signals overlap (defense panel 'best results').</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-surf-fig8.png" alt="Angle signal with low correlation between Xsens MVN and OptiTrack" loading="lazy">
+          <figcaption>Weaker agreement: a low-correlation case such as back-leg hip abduction (0.87), where a small range of motion makes errors weigh heavier.</figcaption>
+        </figure>
+      </div>
+      <div class="figure-pair">
+        <figure class="figure reveal">
+          <img src="assets/img/project-surf-fig9.png" alt="Knee flexion angle over time recorded by Xsens MVN in the wavepool" loading="lazy">
+          <figcaption>Water proof of concept: knee flexion angle recorded by Xsens MVN during the standing phase on a Rif010 wave.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/img/project-surf-fig10.png" alt="Hip flexion angle over time recorded by Xsens MVN in the wavepool" loading="lazy">
+          <figcaption>Hip flexion angle recorded in the wavepool during the standing phase; a full surf cycle was not registered consistently.</figcaption>
+        </figure>
+      </div>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusions</h2>
       <div class="bio reveal">
-        <p>The wavepool works as a controlled proxy for the ocean, and the IMU suit gives 3D motion data outside the lab. The next step is validating accuracy in open water. For coaches, this means quantitative 3D feedback that video alone cannot give.</p>
+        <p>On land, the Xsens MVN Awinda suit recorded surfskate movements validly, especially in flexion and rotation axes after correcting the systematic offset; axes with a small range of motion were less reliable, and with only five participants the results do not generalize broadly. In the wavepool the system registered surf movements only partially (standing phase), because the 2.45 GHz wireless link loses signal in water; no accuracy validation in water was possible. A next step is an IMU system with local storage, such as the Xsens MVN Link.</p>
       </div>
-      <figure class="figure reveal">
-        <img src="assets/img/project-surf-fig5.jpg" alt="Surfer carving a turquoise breaking wave in the ocean" loading="lazy">
-        <figcaption>The real thing: open-ocean surfing is where the 3D analysis ultimately applies, and where validation is the next step.</figcaption>
-      </figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>What did I learn</h2>
       <div class="bio reveal">
-        <p>Always validate a sensor system against a reference system before trusting it in the field. A controlled wavepool makes surf data repeatable, which is much harder in the ocean. I also learned how much the choice between IMU and marker systems matters for a setup.</p>
+        <p>I learned to validate per axis with several metrics (correlation, RMSD, offset), not one blanket 'matched' claim, since agreement varied strongly by joint and direction. The offsets turned out to be systematic, mostly from coordinate-system definitions, so correcting them changed the picture a lot. And 2.45 GHz radio dies in water: in the wavepool only the standing phase worked, which is why the wetsuit and local storage matter.</p>
       </div>
     </section>
     <section class="section">

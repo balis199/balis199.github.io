@@ -781,13 +781,22 @@ body {
   }
 }
 
+/* Cap only lone figures: this selector outranks .main > .section > *; figures inside .figure-pair stay full width */
+.main > .section > .figure { max-width: 48rem; }
+
 .figure-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
+  align-items: start;
   margin: 0 0 1.4rem;
+  overflow: hidden;
+  background: var(--bg-elevated);
 
-  & > .figure { margin-bottom: 0; }
+  & > .figure { margin-bottom: 0; min-width: 0; }
+
+  & .figure img { border: none; border-radius: 0; }
+
+  & .figure figcaption { padding: 0 0.6rem 0.6rem; }
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
