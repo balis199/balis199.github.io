@@ -1,17 +1,22 @@
 // Shared behavior for all pages: theme, nav, reveals, and page-specific widgets.
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Theme toggle, persisted in localStorage
+// Theme toggle. The saved theme is applied by the early inline script in
+// <head> before first paint, so there is no late read here; this only flips
+// and persists the choice.
 const themeToggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
 
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) root.dataset.theme = savedTheme;
+// aria-pressed mirrors "dark theme is on"
+const syncThemePressed = () =>
+  themeToggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+syncThemePressed();
 
 themeToggle.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
-  localStorage.setItem("theme", next);
+  try { localStorage.setItem("theme", next); } catch { /* storage blocked: still toggle for this session */ }
+  syncThemePressed();
 });
 
 // Mobile nav toggle
@@ -43,10 +48,14 @@ const onScroll = () => {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Highlight the current page in the nav
+// Highlight the current page in the nav. Detail pages (project-*.html) match
+// no link, so nothing is marked there; aria-current is only ever "page".
 const current = location.pathname.split("/").pop() || "index.html";
 document.querySelectorAll(".nav-link").forEach((link) => {
-  if (link.getAttribute("href") === current) link.classList.add("active");
+  if (link.getAttribute("href") === current) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
 });
 
 // Scroll reveal via IntersectionObserver
@@ -149,10 +158,14 @@ if (heroCanvas && !prefersReducedMotion) {
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 if (filterButtons.length > 0) {
+  const syncPressed = () =>
+    filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
+  syncPressed();
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      syncPressed();
       const filter = btn.dataset.filter;
       projectCards.forEach((card) => {
         const categories = (card.dataset.categories || "").split(" ");
@@ -168,14 +181,20 @@ const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 // Strava stats on hobbies.html: assets/data/strava.json is refreshed by the
-// strava-stats workflow from the Strava API. Slots keep their "..."
-// placeholder if the file is missing or the fetch fails.
+// strava-stats workflow from the Strava API. If the file is missing, the fetch
+// fails, or a key is absent, the slot shows a muted "n/a" instead of "..."
+// (keeping data-slot is what keeps it muted via .stat-value[data-slot]).
 const slotEls = document.querySelectorAll("[data-slot]");
 if (slotEls.length > 0) {
+  const updated = document.getElementById("strava-updated");
+  const statsFailed = () => {
+    slotEls.forEach((el) => { el.textContent = "n/a"; });
+    if (updated) updated.textContent = "n/a";
+  };
   fetch("assets/data/strava.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
-      if (!data) return;
+      if (!data) { statsFailed(); return; }
       const map = {
         "marathon-pr": data.marathon_pr,
         "half-pr": data.half_pr,
@@ -188,12 +207,13 @@ if (slotEls.length > 0) {
         if (v !== undefined && v !== null) {
           el.textContent = String(v);
           el.removeAttribute("data-slot");
+        } else {
+          el.textContent = "n/a";
         }
       });
-      const updated = document.getElementById("strava-updated");
-      if (updated && data.updated) updated.textContent = data.updated;
+      if (updated) updated.textContent = data.updated || "n/a";
     })
-    .catch(() => {});
+    .catch(statsFailed);
 }
 
 // Race pace charts on hobbies.html: assets/data/race-splits.json holds the
@@ -252,16 +272,24 @@ function renderPaceChart(el, race) {
 
 const chartEls = document.querySelectorAll("[data-race]");
 if (chartEls.length > 0) {
+  // Failed fetch, missing race or malformed splits: show a clear note instead
+  // of an empty panel (role="img" stays, so the aria-label carries the message).
+  const chartFailed = (el) => {
+    el.classList.add("chart-fallback");
+    el.textContent = "splits unavailable";
+    el.setAttribute("aria-label", "Race splits unavailable");
+  };
   fetch("assets/data/race-splits.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
-      if (!data) return;
+      const races = data && Array.isArray(data.races) ? data.races : [];
       chartEls.forEach((el) => {
-        const race = (data.races || []).find((x) => x.id === el.dataset.race);
-        if (race) renderPaceChart(el, race);
+        const race = races.find((x) => x && x.id === el.dataset.race);
+        if (!race) { chartFailed(el); return; }
+        try { renderPaceChart(el, race); } catch { chartFailed(el); }
       });
     })
-    .catch(() => {});
+    .catch(() => chartEls.forEach(chartFailed));
 }
 
 // Service worker: network-first so deploys show up immediately instead of

@@ -6,24 +6,37 @@
   <meta name="color-scheme" content="dark light">
   <title>About | Mark Schuddeboom</title>
   <meta name="description" content="About Mark Schuddeboom: MSc Data Science student with a background in architecture and human movement science, surf coach, experience at KNLTB and USPC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://balis199.github.io/about.html">
+  <meta property="og:title" content="About | Mark Schuddeboom">
+  <meta property="og:description" content="About Mark Schuddeboom: MSc Data Science student with a background in architecture and human movement science, surf coach, experience at KNLTB and USPC.">
+  <meta property="og:image" content="https://balis199.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <header class="navbar" id="navbar">
     <div class="navbar-left">
       <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="navbar-right">
       <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="true">◐</button>
         <div class="socials">
           <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
           <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -32,7 +45,7 @@
       </div>
     </div>
   </header>
-  <nav><ul class="nav" id="nav">
+  <nav aria-label="Primary"><ul class="nav" id="nav">
     <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
     <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
     <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
@@ -40,7 +53,7 @@
     <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
   </ul></nav>
 
-  <main class="main flip">
+  <main class="main flip" id="main-content" tabindex="-1">
     <header class="page-head">
       <h1 class="giant reveal">About</h1>
     </header>
@@ -50,7 +63,7 @@
       <div class="bio reveal">
         <p>I started at <strong>TU Delft</strong>, where I studied Architecture and the built environment. I did not finish that bachelor: after a few years I switched fields. The main thing I took from Delft is <strong>human-centered design thinking</strong>: start from the people who will use the thing you are making. It is a mindset that helps in every project I do now, and in stakeholder management too.</p>
         <p>Since 2020 I have been an <strong>independent surf coach</strong> in Scheveningen, Zandvoort and the wavepool in Rotterdam, and in 2021 I managed the surfschool side of The Shore in Scheveningen. I also judge at Dutch surfing championships. I have always been a very analytical coach: I film sessions and use video analysis to break down turns and give concrete feedback. Watching how people move, and explaining it, is what made me switch to Human Movement Sciences.</p>
-        <p>This analytical view on sports led me to a <strong>BSc in Human Movement Sciences</strong> at THUAS in The Hague, where I specialized in 3D motion analysis. For my bachelor thesis I validated Xsens MVN IMU data against an OptiTrack marker system on land and ran a proof of concept in a wavepool: one of the first fully 3D analyses of surfing. During the study I also did internships at <strong>KNLTB</strong> (tennis intensity data) and <strong>USPC</strong> (BMX motion tracking).</p>
+        <p>This analytical view on sports led me to a <strong>BSc in Human Movement Sciences</strong> at THUAS in The Hague, where I specialized in 3D motion analysis. For my bachelor thesis I validated Xsens MVN IMU data against an OptiTrack marker system on land (median correlation 0.96, corrected RMSD 3.09°) and ran a proof of concept in the Rif010 wavepool, the first combination of a surfskate-based validation with a wavepool proof of concept for 3D surf motion (see <a href="project-surf.html">the project page</a>). During the study I also did internships at <strong>KNLTB</strong> (tennis intensity data) and <strong>USPC</strong> (BMX motion tracking).</p>
         <p>Today I am an <strong>MSc Data Science student at the University of Amsterdam</strong>. My thesis is on uncertainty-aware multimodal fusion for UAV detection in adverse conditions, combining <strong>RGB, radar, lidar and sound</strong>, and my course projects cover applied ML and agent-based modeling (see <a href="projects.html">Projects</a>). Alongside my studies I work as an <strong>AI/automation engineer at FORWARD.one</strong>.</p>
       </div>
     </section>
@@ -126,6 +139,10 @@
         </li>
       </ul>
     </section>
+
+    <section class="section">
+      <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>CV</h2>
+      <p class="reveal"><a href="assets/Mark-Schuddeboom-CV.pdf">Download my CV (PDF)</a>, with private contact details removed for public sharing.</p>
 
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Skills</h2>

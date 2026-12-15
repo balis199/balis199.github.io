@@ -6,24 +6,37 @@
   <meta name="color-scheme" content="dark light">
   <title>Feathers in Focus (Applied ML) | Mark Schuddeboom</title>
   <meta name="description" content="Applied Machine Learning group project (UvA) by Mark Schuddeboom and team: fine-tuned ResNet models for bird-species image classification with augmentation and imbalance experiments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://balis199.github.io/project-aml.html">
+  <meta property="og:title" content="Feathers in Focus (Applied ML) | Mark Schuddeboom">
+  <meta property="og:description" content="Applied Machine Learning group project (UvA) by Mark Schuddeboom and team: fine-tuned ResNet models for bird-species image classification with augmentation and imbalance experiments.">
+  <meta property="og:image" content="https://balis199.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <header class="navbar" id="navbar">
     <div class="navbar-left">
       <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="navbar-right">
       <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="true">◐</button>
         <div class="socials">
           <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
           <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -32,16 +45,16 @@
       </div>
     </div>
   </header>
-  <nav><ul class="nav" id="nav">
+  <nav aria-label="Primary"><ul class="nav" id="nav">
     <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
     <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
     <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
     <li><a class="nav-link" href="hobbies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Hobbies</a></li>
     <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
   </ul></nav>
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <header class="page-head">
-      <p class="kicker reveal">Project 05</p>
+      <p class="kicker reveal">Project 02</p>
       <h1 class="giant reveal">Feathers in Focus (Applied ML)</h1>
       <p class="reveal">Group project for the Applied Machine Learning course (UvA): bird-species classification on CUB-200-2011 (200 classes), comparing a from-scratch CNN trained over seven seeds with pretrained baselines, plus augmentation and class-balancing experiments.</p>
       <div class="tags reveal" style="margin-top:1rem">
@@ -58,10 +71,10 @@
       <div class="project-bg" style="background-image: url('assets/img/ml.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Feathers in Focus classified 200 bird species from CUB-200-2011, where species differ only in subtle details and classes have a handful of images. We designed and trained our own CNN from scratch over seven seeds, combined by multivoting and by a learned fusion on the concatenated logits, and ran it against pretrained ResNet, EfficientNet, Swin and SqueezeNet fine-tunes. Fine-tuned pretrained models won on accuracy; the from-scratch design stayed far behind but at a fraction of the compute, and the data experiments showed which augmentation and balancing choices move the score.</p>
+        <p>Our team classified 200 bird species by comparing a custom CNN trained from scratch across seven seeds with fine-tuned pretrained models. I fine-tuned the pretrained baselines and worked on augmentation selection. EfficientNetV2-s reached 79% validation accuracy; our custom model used less compute but scored lower.</p>
       </div>
       <figure class="figure reveal">
-        <img src="assets/img/project-aml-fig1.png" alt="Accuracy progression per training epoch" loading="lazy">
+        <img src="assets/img/project-aml-fig1.png" width="1173" height="589" alt="Accuracy progression per training epoch" loading="lazy">
         <figcaption>Accuracy progression per training epoch; the validation scores compared below come from such training runs.</figcaption>
       </figure>
     </section>
@@ -74,15 +87,15 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>CUB-200-2011 was split into 3,140 train and 786 validation images (4 to 28 per class in train). We applied eight augmentations to the training set (rotate, flip, brighten, noise, translate, cutmix, cutthumbnail, selfaugment; 28,260 images total) and balanced it to 100 per class (20,000 total). Our own CNN (five residual stages with squeeze-excitation, global average pooling, dropout head) was trained seven times, seeds 3 to 9, combined by multivoting or a learned fusion on the concatenated 200-logit vectors. Baselines: pretrained ResNet-50, EfficientNet, SqueezeNet, Swin.</p>
+        <p>We split the data into 3,140 training and 786 validation images. We tested eight augmentations and a balanced training set with 100 images per species. I fine-tuned ResNet, EfficientNet, SqueezeNet and Swin on variants of the training set. The team trained the custom CNN seven times and combined predictions by voting or through a learned combination of model scores.</p>
       </div>
       <div class="figure-pair">
         <figure class="figure reveal">
-          <img src="assets/img/project-aml-fig5.jpg" alt="Original photo of a bird on a branch" loading="lazy">
+          <img src="assets/img/project-aml-fig5.jpg" width="256" height="256" alt="Original photo of a bird on a branch" loading="lazy">
           <figcaption>Original training image.</figcaption>
         </figure>
         <figure class="figure reveal">
-          <img src="assets/img/project-aml-fig6.jpg" alt="The same bird image with a cutmix patch pasted into the center" loading="lazy">
+          <img src="assets/img/project-aml-fig6.jpg" width="256" height="256" alt="The same bird image with a cutmix patch pasted into the center" loading="lazy">
           <figcaption>The same image after cutmix, one of the eight augmentations; the pair sits together to show one augmentation's effect on a single image.</figcaption>
         </figure>
       </div>
@@ -93,16 +106,16 @@
         <p>Fine-tuned pretrained baselines reached 79% (EfficientNetV2-s), 77% (SwinV2-t), 71% (EfficientNet-B0), 67% (frozen ResNet-50) validation accuracy; SqueezeNet 47 to 51%. The individual from-scratch architectures reached about 13 to 23% each; the seven-seed combinations (multivoting, learned fusion on logits) were designed alongside, to resolve the seed disagreement on many samples, though disagreement alone is not correctness. Augmentation effects were measurable but non-monotonic, when adding or removing one at a time, for our CNN and a pretrained model alike.</p>
       </div>
       <figure class="figure reveal">
-        <img src="assets/img/project-aml-fig7.png" alt="Validation accuracy at epoch 10 as augmentations are added one at a time" loading="lazy">
+        <img src="assets/img/project-aml-fig7.png" width="1165" height="589" alt="Validation accuracy at epoch 10 as augmentations are added one at a time" loading="lazy">
         <figcaption>Validation accuracy at epoch 10 with augmentations added one at a time: non-monotonic.</figcaption>
       </figure>
       <div class="figure-pair">
         <figure class="figure reveal">
-          <img src="assets/img/project-aml-fig10.png" alt="Accuracy remaining when one augmentation is removed, from-scratch CNN" loading="lazy">
+          <img src="assets/img/project-aml-fig10.png" width="1165" height="589" alt="Accuracy remaining when one augmentation is removed, from-scratch CNN" loading="lazy">
           <figcaption>Leave-one-out augmentation removal, from-scratch CNN.</figcaption>
         </figure>
         <figure class="figure reveal">
-          <img src="assets/img/project-aml-fig11.png" alt="Accuracy remaining when one augmentation is removed, pretrained model" loading="lazy">
+          <img src="assets/img/project-aml-fig11.png" width="1165" height="589" alt="Accuracy remaining when one augmentation is removed, pretrained model" loading="lazy">
           <figcaption>The same removal on a pretrained baseline, side by side.</figcaption>
         </figure>
       </div>
@@ -122,7 +135,7 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</h2>
       <div class="card-links reveal">
-          <span class="card-note">Group project repo and report (course material, not public)</span>
+          <span class="card-note">The course repo and report are private. The figures above show the augmentation comparisons.</span>
       </div>
       <p class="more-link reveal"><a href="projects.html">&lt;- All projects</a></p>
     </section>

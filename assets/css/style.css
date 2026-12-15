@@ -60,7 +60,7 @@ body {
 }
 
 /* Mono typeface for labels, buttons, and metadata, declared once */
-.brand, .wip, .kicker, .tagline, .btn, .tag, .card-links a, .more-link a,
+.brand, .wip, .kicker, .tagline, .btn, .skip-link, .tag, .card-links a, .more-link a,
 .filter-btn, .facts li::before, .tl-period, .chip, .skill-group h3,
 .contact-label, .contact-value, .footer, .photo figcaption, .photo.empty::after,
 .chart text, .stat-value, .stat-label, #fb-toggle, .fb-sel, .fb-meta, .fb-del,
@@ -180,6 +180,32 @@ body {
 
   &:hover { color: var(--accent); border-color: var(--accent); }
 }
+
+/* Skip link: hidden off-screen until focused. On focus it sits just below the
+   fixed navbar but stacks above it (z-index 200), so it never covers the
+   brand, nav links or action buttons */
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: var(--space);
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: calc(var(--navbar-h) + 0.6rem);
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+/* The skip link moves focus to #main-content programmatically: no ring on main */
+#main-content:focus { outline: none; }
 
 /* Main content: full width, offset for the fixed navbar */
 .main {
@@ -430,6 +456,7 @@ body {
 
 .card-thumb {
   display: block;
+  position: relative;
   aspect-ratio: 16 / 9;
   border-bottom: 1px solid var(--border);
   background: transparent;
@@ -444,6 +471,22 @@ body {
 }
 
 [data-theme="light"] .card-thumb svg > rect[fill="#0b0b10"] { fill: rgba(130, 130, 138, 0.1); }
+
+/* In-progress badge pinned to the thumbnail's top-right corner: solid accent
+   backing so it stays readable over the see-through SVG, and pointer-events
+   none so it never intercepts clicks on the stretched card link */
+.card-thumb .wip {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  pointer-events: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: clamp(0.25rem, 0.8vw, 0.4rem) clamp(0.5rem, 1.6vw, 0.7rem);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
 
 /* Light mode: mute the neon SVG accents (tuned for dark backgrounds) to
    desaturated variants so they are not too bright on the light background */
@@ -782,7 +825,10 @@ body {
 }
 
 /* Cap only lone figures: this selector outranks .main > .section > *; figures inside .figure-pair stay full width */
-.main > .section > .figure { max-width: 48rem; }
+.main > .section > .figure { max-width: 44rem; }
+
+/* The surf project's opening wavepool figure keeps the old wider cap */
+body.project-surf .main > .section > .figure { max-width: 48rem; }
 
 .figure-pair {
   display: grid;
@@ -870,6 +916,15 @@ body {
   & .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
   & .dot { fill: var(--accent); }
   & text { fill: var(--muted); font-size: 9px; }
+}
+
+/* Fallback note when race-splits.json fails to load (class set by main.js) */
+.chart.chart-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 /* Surf photos: three panels side by side in a single strip */

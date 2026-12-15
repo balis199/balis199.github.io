@@ -1,4 +1,4 @@
-"""Consistency check for the static pages: navbar, footer and script order.
+"""Consistency check for the static pages and their project thumbnails.
 
 Every page duplicates the navbar and footer markup by design (no build step,
 see AGENTS.md). This script fails if those blocks drift apart across the
@@ -60,13 +60,34 @@ def main() -> int:
         if dupes:
             errors.append(f"{name}: duplicate element ids: {', '.join(dupes)}")
 
+        for card in re.findall(
+            r'<article class="card\b[^>]*>(.*?)</article>', html, re.S
+        ):
+            thumb = re.search(
+                r'<a class="card-thumb" href="project-([\w-]+)\.html"[^>]*>(.*?)</a>',
+                card,
+                re.S,
+            )
+            if not thumb:
+                errors.append(f"{name}: project card has no thumbnail link")
+                continue
+            slug, svg = thumb.groups()
+            gradients = re.findall(r'<radialGradient id="g-([\w-]+)"', svg)
+            if (
+                gradients != [slug]
+                or f'class="card-link" href="project-{slug}.html"' not in card
+            ):
+                errors.append(
+                    f"{name}: project-{slug}.html thumbnail artwork or title link mismatch"
+                )
+
     if errors:
         print("page consistency check FAILED:")
         for e in errors:
             print("  " + e)
         return 1
     print(
-        f"OK: {len(pages)} pages share navbar, footer, script order; no duplicate ids"
+        f"OK: {len(pages)} pages share navbar, footer, script order; ids and thumbnails match"
     )
     return 0
 

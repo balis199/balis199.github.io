@@ -32,6 +32,7 @@ with backdrop blur so the animated background shows through.
 │   ├── js/feedback-config.js SINGLE on/off switch for the feedback system (enabled: true/false)
 │   ├── js/feedback.js        feedback overlay (only runs when the config enables it)
 │   ├── js/main.js            theme toggle, mobile nav, scroll reveals, project filter, hero canvas/typing, SW registration
+│   ├── Mark-Schuddeboom-CV.pdf public CV linked from the landing page
 │   └── img/                  favicon, per-project SVG thumbnails, og-image
 ├── PLAN.md               content plan and open items
 └── README.md             this file
@@ -98,7 +99,7 @@ is pace-projected onto the exact official distance (moving time * official /
 measured), matching how Strava derives its own distance records, and the best
 projection wins. The API has no personal-records endpoint, so these are
 best-effort approximations from the logged activity history. If the file is
-missing the slots keep their `...` placeholder.
+missing the slots show `n/a`.
 
 One-time setup (never paste the secrets into chat or commit them):
 

@@ -6,24 +6,37 @@
   <meta name="color-scheme" content="dark light">
   <title>Projects | Mark Schuddeboom</title>
   <meta name="description" content="Selected projects by Mark Schuddeboom: UAV detection, 3D surf motion analysis, tennis intensity data, BMX motion tracking, applied ML and agent-based modeling. Click a project for its page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://balis199.github.io/projects.html">
+  <meta property="og:title" content="Projects | Mark Schuddeboom">
+  <meta property="og:description" content="Selected projects by Mark Schuddeboom: UAV detection, 3D surf motion analysis, tennis intensity data, BMX motion tracking, applied ML and agent-based modeling. Click a project for its page.">
+  <meta property="og:image" content="https://balis199.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <header class="navbar" id="navbar">
     <div class="navbar-left">
       <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="navbar-right">
       <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="true">◐</button>
         <div class="socials">
           <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
           <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -32,7 +45,7 @@
       </div>
     </div>
   </header>
-  <nav><ul class="nav" id="nav">
+  <nav aria-label="Primary"><ul class="nav" id="nav">
     <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
     <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
     <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
@@ -40,57 +53,21 @@
     <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
   </ul></nav>
 
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <header class="page-head">
       <h1 class="giant reveal">Projects</h1>
-      <p class="reveal">A curated selection of six projects from my MSc thesis, internships and coursework: computer vision, sport motion capture, data engineering and simulation. Click a project for its own page.</p>
+      <p class="reveal">A curated selection of six projects from my MSc thesis, internships and coursework, ordered completed work first (the UAV thesis is in progress): sport motion capture, machine learning, simulation, data engineering. Click a project for its own page.</p>
     </header>
 
     <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="ml">ML &amp; CV</button>
-      <button class="filter-btn" data-filter="sport">Sport &amp; motion</button>
-      <button class="filter-btn" data-filter="data">Dashboards</button>
-      <button class="filter-btn" data-filter="sim">Simulation</button>
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="ml" aria-pressed="false">ML &amp; CV</button>
+      <button class="filter-btn" data-filter="sport" aria-pressed="false">Sport &amp; motion</button>
+      <button class="filter-btn" data-filter="data" aria-pressed="false">Dashboards</button>
+      <button class="filter-btn" data-filter="sim" aria-pressed="false">Simulation</button>
     </div>
 
     <div class="card-grid" id="project-grid">
-      <article class="card project-card reveal" data-categories="ml">
-        <a class="card-thumb" href="project-uav.html" aria-label="Open project page: UA-MM-fusion UAV detection">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="g-uav" cx="0.35" cy="0.35" r="1">
-      <stop offset="0" stop-color="#ccff00" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g-uav)"/>
-  <circle cx="400" cy="225" r="130" fill="none" stroke="#3a3a46" stroke-width="2" stroke-dasharray="4 8"/>
-  <g class="uav-drone">
-    <g stroke="#ccff00" stroke-width="4" fill="none">
-      <line x1="400" y1="225" x2="308" y2="148"/>
-      <line x1="400" y1="225" x2="492" y2="148"/>
-      <line x1="400" y1="225" x2="308" y2="302"/>
-      <line x1="400" y1="225" x2="492" y2="302"/>
-      <circle cx="308" cy="148" r="34"/>
-      <circle cx="492" cy="148" r="34"/>
-      <circle cx="308" cy="302" r="34"/>
-      <circle cx="492" cy="302" r="34"/>
-    </g>
-    <circle cx="400" cy="225" r="16" fill="#ccff00"/>
-  </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">01</text>
-</svg>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="project-uav.html">UA-MM-fusion UAV detection</a></h3>
-          <p class="card-desc">MSc thesis on uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions, combining RGB, radar, lidar and sound. Full data pipeline plus first model experiments.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Multimodal fusion</span><span class="tag">SQLite</span><span class="tag">YOLO</span></div>
-          <div class="card-links"><a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a></div>
-        </div>
-      </article>
-
       <article class="card project-card reveal" data-categories="sport">
         <a class="card-thumb" href="project-surf.html" aria-label="Open project page: 3D motion analysis of surfing">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -112,77 +89,14 @@
       <circle cx="405" cy="222" r="10" fill="#00d2be"/>
     </g>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">02</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">01</text>
 </svg>
         </a>
         <div class="card-body">
           <h3 class="card-title"><a class="card-link" href="project-surf.html">3D motion analysis of surfing</a></h3>
-          <p class="card-desc">BSc thesis in Human Movement Sciences: one of the first fully 3D analyses of surfing. Validated Xsens MVN IMU data against an OptiTrack passive marker system on land, then a proof of concept in a wavepool for repeatable, realistic 3D surf data.</p>
+          <p class="card-desc">A first-of-its-kind 3D surf study: I validated a motion-capture suit on a surfskate, then tested it in the Rif010 wavepool.</p>
           <div class="tags"><span class="tag">Xsens MVN</span><span class="tag">OptiTrack</span><span class="tag">IMU</span><span class="tag">3D motion capture</span></div>
-          <div class="card-links"><span class="card-note">BSc thesis report</span></div>
-        </div>
-      </article>
-
-      <article class="card project-card reveal" data-categories="data sport">
-        <a class="card-thumb" href="project-knltb.html" aria-label="Open project page: intensitydata (KNLTB)">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="g-knltb" cx="0.3" cy="0.7" r="1">
-      <stop offset="0" stop-color="#ccff00" stop-opacity="0.2"/>
-      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g-knltb)"/>
-  <g stroke="#2e4a1f" stroke-width="3" fill="none">
-    <rect x="140" y="90" width="520" height="270"/>
-    <line x1="140" y1="225" x2="660" y2="225"/>
-    <line x1="400" y1="90" x2="400" y2="360"/>
-  </g>
-  <g class="tennis-ball">
-    <circle cx="400" cy="225" r="88" fill="none" stroke="#ccff00" stroke-width="5"/>
-    <path d="M330,170 C370,225 370,225 330,280" fill="none" stroke="#ccff00" stroke-width="5"/>
-    <path d="M470,170 C430,225 430,225 470,280" fill="none" stroke="#ccff00" stroke-width="5"/>
-  </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">03</text>
-</svg>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="project-knltb.html">intensitydata (KNLTB)</a></h3>
-          <p class="card-desc">Internship at the Royal Dutch Tennis Federation: the intensitydata Python package, which filters and computes intensity parameters (distance covered, sprint speed, shot count and more) from raw Hawkeye match JSON into a SQL structure feeding a coach dashboard.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">Dashboard</span></div>
-          <div class="card-links"><span class="card-note">Internship report (KNLTB)</span></div>
-        </div>
-      </article>
-
-      <article class="card project-card reveal" data-categories="sport data">
-        <a class="card-thumb" href="project-bmx.html" aria-label="Open project page: BMX frontflip analysis (USPC)">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="g-bmx" cx="0.5" cy="0.25" r="1">
-      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g-bmx)"/>
-  <line x1="60" y1="380" x2="740" y2="380" stroke="#3a3a46" stroke-width="3"/>
-  <line x1="120" y1="380" x2="200" y2="320" stroke="#ff8a00" stroke-width="6" stroke-linecap="round"/>
-  <path d="M200,320 Q400,60 600,320" fill="none" stroke="#ff8a00" stroke-width="5" stroke-dasharray="10 10"/>
-  <circle cx="200" cy="320" r="9" fill="#f2f2f5"/>
-  <g class="bmx-bike" stroke="#ff8a00" stroke-width="4" fill="none" stroke-linecap="round">
-    <circle cx="376" cy="200" r="12"/><circle cx="424" cy="200" r="12"/>
-    <path d="M376,200 L396,172 L424,200 M396,172 L404,200 M396,172 L390,162"/>
-  </g>
-  <circle cx="600" cy="320" r="9" fill="#f2f2f5"/>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">04</text>
-</svg>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="project-bmx.html">BMX frontflip analysis (USPC)</a></h3>
-          <p class="card-desc">Internship at the Urban Sport Performance Center, Eindhoven: which Movella DOT IMU variables influence jump height during a BMX frontflip? Combined IMU data with high-speed video in a Python analysis tool and a dashboard to compare two runs.</p>
-          <div class="tags"><span class="tag">Movella DOT</span><span class="tag">IMU</span><span class="tag">High-speed video</span><span class="tag">Python</span></div>
-          <div class="card-links"><span class="card-note">Internship report (USPC)</span></div>
+          <div class="card-links"><span class="card-note">Thesis figures and wavepool footage still</span></div>
         </div>
       </article>
 
@@ -216,13 +130,13 @@
   <g class="n n-out" fill="#0b0b10" stroke="#8b5cf6" stroke-width="4">
     <circle cx="620" cy="180" r="16"/><circle cx="620" cy="270" r="16"/>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">05</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">02</text>
 </svg>
         </a>
         <div class="card-body">
           <h3 class="card-title"><a class="card-link" href="project-aml.html">Feathers in Focus (Applied ML)</a></h3>
-          <p class="card-desc">Group project for the Applied Machine Learning course (UvA): fine-tuned ResNet models for bird-species image classification, experimenting with data augmentation, class imbalance handling and model disagreement analysis.</p>
-          <div class="tags"><span class="tag">PyTorch</span><span class="tag">ResNet</span><span class="tag">Image classification</span><span class="tag">Augmentation</span></div>
+          <p class="card-desc">I fine-tuned pretrained models for bird species classification; our best baseline reached 79% validation accuracy.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNN from scratch</span><span class="tag">7-seed ensemble</span><span class="tag">Augmentation</span><span class="tag">Class imbalance</span></div>
           <div class="card-links"><span class="card-note">Course group project</span></div>
         </div>
       </article>
@@ -251,14 +165,114 @@
   <g class="sq" fill="#ccff00">
     <rect class="ag ag-5" x="470" y="105" width="26" height="26"/><rect class="ag ag-6" x="270" y="255" width="26" height="26"/><rect class="ag ag-7" x="520" y="255" width="26" height="26"/>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">06</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">03</text>
 </svg>
         </a>
         <div class="card-body">
           <h3 class="card-title"><a class="card-link" href="project-abm.html">Football riots: agent-based modeling</a></h3>
-          <p class="card-desc">Group project for the Agent-Based Modelling course (UvA): extended the classic Schelling and Epstein &amp; Axtell models with a logit-based decision game to find which interventions best mitigate football riots, with Sobol sensitivity analysis and large-scale simulation runs.</p>
+          <p class="card-desc">I co-built and sped up the team’s crowd simulation, making a 15,360-run sensitivity analysis feasible.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">ABM</span><span class="tag">Schelling / Epstein</span><span class="tag">Sobol analysis</span></div>
           <div class="card-links"><span class="card-note">Course group project</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="ml">
+        <a class="card-thumb" href="project-uav.html" aria-label="Open project page: UA-MM-fusion UAV detection (in progress)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g-uav" cx="0.35" cy="0.35" r="1">
+      <stop offset="0" stop-color="#ccff00" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#g-uav)"/>
+  <circle cx="400" cy="225" r="130" fill="none" stroke="#3a3a46" stroke-width="2" stroke-dasharray="4 8"/>
+  <g class="uav-drone">
+    <g stroke="#ccff00" stroke-width="4" fill="none">
+      <line x1="400" y1="225" x2="308" y2="148"/>
+      <line x1="400" y1="225" x2="492" y2="148"/>
+      <line x1="400" y1="225" x2="308" y2="302"/>
+      <line x1="400" y1="225" x2="492" y2="302"/>
+      <circle cx="308" cy="148" r="34"/>
+      <circle cx="492" cy="148" r="34"/>
+      <circle cx="308" cy="302" r="34"/>
+      <circle cx="492" cy="302" r="34"/>
+    </g>
+    <circle cx="400" cy="225" r="16" fill="#ccff00"/>
+  </g>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">04</text>
+</svg>
+            <span class="wip">in progress</span>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a class="card-link" href="project-uav.html">UA-MM-fusion UAV detection</a></h3>
+          <p class="card-desc">I built data pipelines for two UAV detection datasets; the uncertainty-aware fusion model is still in progress.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Multimodal fusion</span><span class="tag">SQLite</span><span class="tag">YOLO</span></div>
+          <div class="card-links"><a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="data sport">
+        <a class="card-thumb" href="project-knltb.html" aria-label="Open project page: intensitydata (KNLTB)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g-knltb" cx="0.3" cy="0.7" r="1">
+      <stop offset="0" stop-color="#ccff00" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#g-knltb)"/>
+  <g stroke="#2e4a1f" stroke-width="3" fill="none">
+    <rect x="140" y="90" width="520" height="270"/>
+    <line x1="140" y1="225" x2="660" y2="225"/>
+    <line x1="400" y1="90" x2="400" y2="360"/>
+  </g>
+  <g class="tennis-ball">
+    <circle cx="400" cy="225" r="88" fill="none" stroke="#ccff00" stroke-width="5"/>
+    <path d="M330,170 C370,225 370,225 330,280" fill="none" stroke="#ccff00" stroke-width="5"/>
+    <path d="M470,170 C430,225 430,225 470,280" fill="none" stroke="#ccff00" stroke-width="5"/>
+  </g>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">05</text>
+</svg>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a class="card-link" href="project-knltb.html">intensitydata (KNLTB)</a></h3>
+          <p class="card-desc">I built a Python package that turns Hawk-Eye match data into eight workload metrics for a tennis coaching dashboard.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">Dashboard</span></div>
+          <div class="card-links"><span class="card-note">Data flow and validation figures</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="sport data">
+        <a class="card-thumb" href="project-bmx.html" aria-label="Open project page: BMX frontflip analysis (USPC)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g-bmx" cx="0.5" cy="0.25" r="1">
+      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#g-bmx)"/>
+  <line x1="60" y1="380" x2="740" y2="380" stroke="#3a3a46" stroke-width="3"/>
+  <line x1="120" y1="380" x2="200" y2="320" stroke="#ff8a00" stroke-width="6" stroke-linecap="round"/>
+  <path d="M200,320 Q400,60 600,320" fill="none" stroke="#ff8a00" stroke-width="5" stroke-dasharray="10 10"/>
+  <circle cx="200" cy="320" r="9" fill="#f2f2f5"/>
+  <g class="bmx-bike" stroke="#ff8a00" stroke-width="4" fill="none" stroke-linecap="round">
+    <circle cx="376" cy="200" r="12"/><circle cx="424" cy="200" r="12"/>
+    <path d="M376,200 L396,172 L424,200 M396,172 L404,200 M396,172 L390,162"/>
+  </g>
+  <circle cx="600" cy="320" r="9" fill="#f2f2f5"/>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">06</text>
+</svg>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a class="card-link" href="project-bmx.html">BMX frontflip analysis (USPC)</a></h3>
+          <p class="card-desc">I built a video analyser that syncs joint angles with high-speed footage to compare BMX frontflip attempts.</p>
+          <div class="tags"><span class="tag">Movella DOT</span><span class="tag">IMU</span><span class="tag">High-speed video</span><span class="tag">Python</span></div>
+          <div class="card-links"><span class="card-note">Video analyser and angle comparisons</span></div>
         </div>
       </article>
     </div>

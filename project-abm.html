@@ -6,24 +6,37 @@
   <meta name="color-scheme" content="dark light">
   <title>Football riots: agent-based modeling | Mark Schuddeboom</title>
   <meta name="description" content="Agent-Based Modelling group project (UvA) by Mark Schuddeboom and team: Schelling and Epstein &amp; Axtell models extended with a logit decision game to study interventions against football riots.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://balis199.github.io/project-abm.html">
+  <meta property="og:title" content="Football riots: agent-based modeling | Mark Schuddeboom">
+  <meta property="og:description" content="Agent-Based Modelling group project (UvA) by Mark Schuddeboom and team: Schelling and Epstein &amp; Axtell models extended with a logit decision game to study interventions against football riots.">
+  <meta property="og:image" content="https://balis199.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <header class="navbar" id="navbar">
     <div class="navbar-left">
       <a class="brand" href="index.html">MS<span class="brand-dot">.</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="navbar-right">
       <div class="navbar-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="true">◐</button>
         <div class="socials">
           <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
           <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -32,16 +45,16 @@
       </div>
     </div>
   </header>
-  <nav><ul class="nav" id="nav">
+  <nav aria-label="Primary"><ul class="nav" id="nav">
     <li><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
     <li><a class="nav-link" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Projects</a></li>
     <li><a class="nav-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a></li>
     <li><a class="nav-link" href="hobbies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Hobbies</a></li>
     <li><a class="nav-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
   </ul></nav>
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <header class="page-head">
-      <p class="kicker reveal">Project 06</p>
+      <p class="kicker reveal">Project 03</p>
       <h1 class="giant reveal">Football riots: agent-based modeling</h1>
       <p class="reveal">Group project for the Agent-Based Modelling course (UvA): an abstract agent-based sensitivity study of football-riot crowd dynamics, combining Schelling segregation with Epstein &amp; Axtell civil violence and a logit hawk-dove decision game.</p>
       <div class="tags reveal" style="margin-top:1rem">
@@ -57,7 +70,7 @@
       <div class="project-bg" style="background-image: url('assets/img/abm.svg')" aria-hidden="true"></div>
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abstract</h2>
       <div class="bio reveal">
-        <p>Research question: how do separation and normalization of a crowd change riot behaviour in simulation? Riots are non-linear patterns emerging from local interactions between fans, so we built a Mesa agent-based model combining Schelling-style relocation (fans move when unhappy with their neighborhood) with Epstein &amp; Axtell-style violence dynamics, where encounters between opposing fans are decided by a probabilistic logit hawk-dove game and police presence acts as a deterrent. We then ran a Sobol sensitivity analysis over 15,360 simulation runs (5 seeds x 3,072 parameter samples), with mean fighting fraction and normalized spatial entropy as outcomes.</p>
+        <p>Research question: how do separation and normalization of a crowd change riot behaviour in simulation? Riots are non-linear patterns emerging from local interactions between fans, so we built a Mesa agent-based model combining Schelling-style relocation (fans move when unhappy with their neighborhood) with Epstein &amp; Axtell-style violence dynamics, where encounters between opposing fans are decided by a probabilistic logit hawk-dove game and police presence acts as a deterrent. We then ran a Sobol sensitivity analysis over 15,360 simulation runs (5 seeds x 3,072 parameter samples), with mean fighting fraction and normalized spatial entropy as outcomes. My contribution in the group: co-building the riot model and vectorizing it, which made the large-scale Sobol runs feasible; the team result is the sensitivity finding below.</p>
       </div>
     </section>
     <section class="section">
@@ -69,7 +82,7 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How</h2>
       <div class="bio reveal">
-        <p>Home and away fans and police agents live on a 40x40 torus grid in Mesa. Fans relocate when the share of same-team fans around them drops below their similarity threshold (Schelling). When opposing fans meet, a logit hawk-dove game decides probabilistically whether a confrontation escalates, with perceived win chances, a cost of fighting and the local police presence as inputs. For analysis we sampled four parameters with Sobol (similarity threshold, fight threshold, hawk-dove cost, police density) over 15,360 runs and measured mean fighting fraction and spatial entropy (0 = segregated, 1 = mixed).</p>
+        <p>Home and away fans and police agents live on a 40x40 torus grid in Mesa. Fans relocate when the share of same-team fans around them drops below their similarity threshold (Schelling). When opposing fans meet, a logit hawk-dove game decides probabilistically whether a confrontation escalates, with perceived win chances, a cost of fighting and the local police presence as inputs. I vectorized the model so the analysis could scale: four parameters sampled with Sobol (similarity threshold, fight threshold, hawk-dove cost, police density) over 15,360 runs, measuring mean fighting fraction and spatial entropy (0 = segregated, 1 = mixed).</p>
       </div>
     </section>
     <section class="section">
@@ -79,11 +92,11 @@
       </div>
       <div class="figure-pair">
         <figure class="figure reveal">
-          <img src="assets/img/project-abm-fig3.png" alt="Sobol sensitivity indices for spatial entropy" loading="lazy">
+          <img src="assets/img/project-abm-fig3.png" width="1930" height="1275" alt="Sobol sensitivity indices for spatial entropy" loading="lazy">
           <figcaption>Sobol indices for spatial entropy: the similarity threshold dominates (S1 0.75, ST 0.87).</figcaption>
         </figure>
         <figure class="figure reveal">
-          <img src="assets/img/project-abm-fig4.png" alt="Sobol sensitivity indices for fighting fraction" loading="lazy">
+          <img src="assets/img/project-abm-fig4.png" width="1930" height="1275" alt="Sobol sensitivity indices for fighting fraction" loading="lazy">
           <figcaption>Fighting fraction: the fight threshold dominates (S1 0.50, ST 0.66); the pair shows the dominant parameter flips with the outcome.</figcaption>
         </figure>
       </div>
@@ -103,7 +116,7 @@
     <section class="section">
       <h2 class="section-title reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</h2>
       <div class="card-links reveal">
-          <span class="card-note">Project repo and report (course group 5, data available on request)</span>
+          <span class="card-note">Project repo and report (course material, not public). Evidence of the work above: the Sobol figures on this page.</span>
       </div>
       <p class="more-link reveal"><a href="projects.html">&lt;- All projects</a></p>
     </section>
