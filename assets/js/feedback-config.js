@@ -3,7 +3,7 @@
 //         any element to annotate it; entries can be pushed to the repo).
 // false = feedback.js does nothing, the site ships without any feedback UI.
 window.FEEDBACK_CONFIG = {
-  enabled: true,
+  enabled: false,
   // Where "Save to repo" commits entries (GitHub Contents API), and where
   // "Send as issue" opens the prefilled issue.
   repo: "balis199/balis199.github.io",
