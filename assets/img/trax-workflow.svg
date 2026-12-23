@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Conceptual pipeline and review workflow</title>
+  <desc id="wf-desc">Conceptual diagram of two offline preprocessing variants that turn session data into time-series features. A random-forest model produces a continuous score, and a separate step turns that score into candidate cue times. One variant uses only data available up to each scoring point. In a separate offline review, candidate cue times are compared with manual annotations to check whether a cue was early, late, or missed. Illustrative sketch, not measured results.</desc>
+  <defs>
+    <radialGradient id="trax-wf-glow" cx="0.3" cy="0.25" r="1">
+      <stop offset="0" stop-color="#ccff00" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="trax-wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ccff00"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#trax-wf-glow)"/>
+
+  <text x="40" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" fill="#ccff00" letter-spacing="2">TWO PREPROCESSING VARIANTS</text>
+  <text x="40" y="69" font-family="'Inter','Segoe UI',sans-serif" font-size="13" fill="#9a9aad">one variant uses only the recording so far</text>
+
+  <!-- top flow: session data so far -> features -> random forest -> candidate cue times -->
+  <g>
+    <rect x="35" y="80" width="155" height="84" rx="10" fill="#15151d" stroke="#3a3a46" stroke-width="2"/>
+    <text x="112" y="118" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Session data</text>
+    <text x="112" y="140" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">so far</text>
+  </g>
+  <line x1="194" y1="122" x2="229" y2="122" stroke="#ccff00" stroke-width="3" marker-end="url(#trax-wf-arrow)"/>
+
+  <g>
+    <rect x="235" y="80" width="150" height="84" rx="10" fill="#15151d" stroke="#3a3a46" stroke-width="2"/>
+    <text x="310" y="118" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Time-series</text>
+    <text x="310" y="140" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">features</text>
+  </g>
+  <line x1="389" y1="122" x2="424" y2="122" stroke="#ccff00" stroke-width="3" marker-end="url(#trax-wf-arrow)"/>
+
+  <g>
+    <rect x="430" y="80" width="155" height="84" rx="10" fill="#15151d" stroke="#3a3a46" stroke-width="2"/>
+    <text x="507" y="112" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Random forest</text>
+    <text x="507" y="140" font-family="'Inter','Segoe UI',sans-serif" font-size="13" fill="#9a9aad" text-anchor="middle">continuous score</text>
+  </g>
+  <line x1="589" y1="122" x2="624" y2="122" stroke="#ccff00" stroke-width="3" marker-end="url(#trax-wf-arrow)"/>
+
+  <g>
+    <rect x="630" y="80" width="140" height="84" rx="10" fill="#15151d" stroke="#ccff00" stroke-width="2.5"/>
+    <text x="700" y="108" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Candidate</text>
+    <text x="700" y="128" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">cue times</text>
+    <text x="700" y="150" font-family="'Inter','Segoe UI',sans-serif" font-size="13" fill="#9a9aad" text-anchor="middle">separate step</text>
+  </g>
+
+  <!-- handoff into the offline review band -->
+  <path d="M700,164 L700,232 L370,232 L370,290" fill="none" stroke="#ccff00" stroke-width="3" stroke-linecap="round" marker-end="url(#trax-wf-arrow)"/>
+
+  <!-- offline review band -->
+  <rect x="35" y="266" width="730" height="150" rx="10" fill="none" stroke="#9a9aad" stroke-width="2" stroke-dasharray="7 8" opacity="0.7"/>
+  <rect x="45" y="254" width="140" height="24" fill="#0b0b10"/>
+  <text x="55" y="271" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" fill="#ccff00" letter-spacing="2">OFFLINE REVIEW</text>
+
+  <g>
+    <rect x="40" y="296" width="170" height="96" rx="10" fill="#15151d" stroke="#3a3a46" stroke-width="2"/>
+    <text x="125" y="334" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Manual</text>
+    <text x="125" y="356" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">annotations</text>
+  </g>
+  <line x1="214" y1="344" x2="262" y2="344" stroke="#ccff00" stroke-width="3" marker-end="url(#trax-wf-arrow)"/>
+
+  <g>
+    <rect x="270" y="296" width="200" height="96" rx="10" fill="#15151d" stroke="#3a3a46" stroke-width="2"/>
+    <text x="370" y="334" font-family="'Inter','Segoe UI',sans-serif" font-size="15" fill="#f2f2f5" text-anchor="middle" font-weight="600">Compare cue times</text>
+    <text x="370" y="356" font-family="'Inter','Segoe UI',sans-serif" font-size="13" fill="#9a9aad" text-anchor="middle">with annotations</text>
+  </g>
+  <line x1="474" y1="344" x2="532" y2="344" stroke="#ccff00" stroke-width="3" marker-end="url(#trax-wf-arrow)"/>
+
+  <g font-family="'Inter','Segoe UI',sans-serif" font-size="15" text-anchor="middle">
+    <rect x="540" y="288" width="190" height="34" rx="17" fill="none" stroke="#9a9aad" stroke-width="2"/>
+    <text x="635" y="310" fill="#f2f2f5">Early?</text>
+    <rect x="540" y="332" width="190" height="34" rx="17" fill="none" stroke="#9a9aad" stroke-width="2"/>
+    <text x="635" y="354" fill="#f2f2f5">Late?</text>
+    <rect x="540" y="376" width="190" height="34" rx="17" fill="none" stroke="#ccff00" stroke-width="2"/>
+    <text x="635" y="398" fill="#ccff00">Missed?</text>
+  </g>
+
+  <text x="40" y="438" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" fill="#6a6a7a" letter-spacing="1">ILLUSTRATIVE, NOT RESULTS</text>
+  <text x="748" y="58" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">02</text>
+</svg>

@@ -13,8 +13,8 @@ with backdrop blur so the animated background shows through.
 
 ```
 ├── index.html            landing: hero (canvas backdrop + typing tagline), selected work, quick facts
-├── projects.html         filterable grid of 6 curated projects, each card links to its detail page
-├── project-*.html        one detail page per project (project-uav, -surf, -knltb, -bmx, -aml, -abm),
+├── projects.html         filterable grid of 7 curated projects, each card links to its detail page
+├── project-*.html        one detail page per project (project-uav, -surf, -knltb, -bmx, -aml, -abm, -trax),
 │                         paper-like write-ups (abstract, why/how/what, conclusions, links) with figures
 ├── about.html            bio, experience timeline, education, skills
 ├── hobbies.html          surfing/coaching + running, with photo slots (assets/img/hobby-*.jpg)

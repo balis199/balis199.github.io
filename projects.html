@@ -56,7 +56,7 @@
   <main class="main" id="main-content" tabindex="-1">
     <header class="page-head">
       <h1 class="giant reveal">Projects</h1>
-      <p class="reveal">A curated selection of six projects from my MSc thesis, internships and coursework, ordered completed work first (the UAV thesis is in progress): sport motion capture, machine learning, simulation, data engineering. Click a project for its own page.</p>
+      <p class="reveal">A selection of seven projects from freelance work, my MSc thesis, internships and coursework: machine learning, sport motion capture, simulation and data engineering. Click a project for its own page.</p>
     </header>
 
     <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -68,6 +68,67 @@
     </div>
 
     <div class="card-grid" id="project-grid">
+      <article class="card project-card reveal" data-categories="ml">
+        <a class="card-thumb" href="project-uav.html" aria-label="Open project page: UA-MM-fusion UAV detection (in progress)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g-uav" cx="0.35" cy="0.35" r="1">
+      <stop offset="0" stop-color="#ccff00" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#g-uav)"/>
+  <circle cx="400" cy="225" r="130" fill="none" stroke="#3a3a46" stroke-width="2" stroke-dasharray="4 8"/>
+  <g class="uav-drone">
+    <g stroke="#ccff00" stroke-width="4" fill="none">
+      <line x1="400" y1="225" x2="308" y2="148"/>
+      <line x1="400" y1="225" x2="492" y2="148"/>
+      <line x1="400" y1="225" x2="308" y2="302"/>
+      <line x1="400" y1="225" x2="492" y2="302"/>
+      <circle cx="308" cy="148" r="34"/>
+      <circle cx="492" cy="148" r="34"/>
+      <circle cx="308" cy="302" r="34"/>
+      <circle cx="492" cy="302" r="34"/>
+    </g>
+    <circle cx="400" cy="225" r="16" fill="#ccff00"/>
+  </g>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">01</text>
+</svg>
+            <span class="wip">in progress</span>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a class="card-link" href="project-uav.html">UA-MM-fusion UAV detection</a></h3>
+          <p class="card-desc">I built data pipelines for two UAV detection datasets; the uncertainty-aware fusion model is still in progress.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Multimodal fusion</span><span class="tag">SQLite</span><span class="tag">YOLO</span></div>
+          <div class="card-links"><a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a></div>
+        </div>
+      </article>
+      <article class="card project-card reveal" data-categories="ml sport">
+        <a class="card-thumb" href="project-trax.html" aria-label="Open project page: TRAX timing cues in a surf session"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Work in progress">
+  <defs>
+    <radialGradient id="g-trax" cx="0.5" cy="0.4" r="1">
+      <stop offset="0" stop-color="#ccff00" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#0b0b10"/>
+  <rect width="800" height="450" fill="url(#g-trax)"/>
+  <g fill="none" stroke="#ccff00" stroke-width="5" stroke-linecap="round">
+    <path d="M310,225 H490" stroke-dasharray="12 14" opacity="0.5"/>
+    <circle cx="400" cy="225" r="72"/>
+    <path d="M400,137 V157 M400,293 V313 M312,225 H332 M468,225 H488"/>
+  </g>
+  <text x="400" y="236" font-family="monospace" font-size="44" font-weight="700" fill="#ccff00" text-anchor="middle">WIP</text>
+</svg>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a class="card-link" href="project-trax.html">TRAX: Timing cues in a surf session</a></h3>
+          <p class="card-desc">For this freelance project, I built a machine-learning pipeline and review workflow to explore when to cue a surfer during a session.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span><span class="tag">Time series</span></div>
+          <div class="card-links"><span class="card-note">Freelance project for TRAX</span></div>
+        </div>
+      </article>
       <article class="card project-card reveal" data-categories="sport">
         <a class="card-thumb" href="project-surf.html" aria-label="Open project page: 3D motion analysis of surfing">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -89,7 +150,7 @@
       <circle cx="405" cy="222" r="10" fill="#00d2be"/>
     </g>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">01</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">03</text>
 </svg>
         </a>
         <div class="card-body">
@@ -99,7 +160,6 @@
           <div class="card-links"><span class="card-note">Thesis figures and wavepool footage still</span></div>
         </div>
       </article>
-
       <article class="card project-card reveal" data-categories="ml">
         <a class="card-thumb" href="project-aml.html" aria-label="Open project page: Feathers in Focus (Applied ML)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -130,7 +190,7 @@
   <g class="n n-out" fill="#0b0b10" stroke="#8b5cf6" stroke-width="4">
     <circle cx="620" cy="180" r="16"/><circle cx="620" cy="270" r="16"/>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">02</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">04</text>
 </svg>
         </a>
         <div class="card-body">
@@ -140,7 +200,6 @@
           <div class="card-links"><span class="card-note">Course group project</span></div>
         </div>
       </article>
-
       <article class="card project-card reveal" data-categories="sim">
         <a class="card-thumb" href="project-abm.html" aria-label="Open project page: Football riots agent-based modeling">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -165,7 +224,7 @@
   <g class="sq" fill="#ccff00">
     <rect class="ag ag-5" x="470" y="105" width="26" height="26"/><rect class="ag ag-6" x="270" y="255" width="26" height="26"/><rect class="ag ag-7" x="520" y="255" width="26" height="26"/>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">03</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">05</text>
 </svg>
         </a>
         <div class="card-body">
@@ -175,44 +234,6 @@
           <div class="card-links"><span class="card-note">Course group project</span></div>
         </div>
       </article>
-
-      <article class="card project-card reveal" data-categories="ml">
-        <a class="card-thumb" href="project-uav.html" aria-label="Open project page: UA-MM-fusion UAV detection (in progress)">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="g-uav" cx="0.35" cy="0.35" r="1">
-      <stop offset="0" stop-color="#ccff00" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ccff00" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="#0b0b10"/>
-  <rect width="800" height="450" fill="url(#g-uav)"/>
-  <circle cx="400" cy="225" r="130" fill="none" stroke="#3a3a46" stroke-width="2" stroke-dasharray="4 8"/>
-  <g class="uav-drone">
-    <g stroke="#ccff00" stroke-width="4" fill="none">
-      <line x1="400" y1="225" x2="308" y2="148"/>
-      <line x1="400" y1="225" x2="492" y2="148"/>
-      <line x1="400" y1="225" x2="308" y2="302"/>
-      <line x1="400" y1="225" x2="492" y2="302"/>
-      <circle cx="308" cy="148" r="34"/>
-      <circle cx="492" cy="148" r="34"/>
-      <circle cx="308" cy="302" r="34"/>
-      <circle cx="492" cy="302" r="34"/>
-    </g>
-    <circle cx="400" cy="225" r="16" fill="#ccff00"/>
-  </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">04</text>
-</svg>
-            <span class="wip">in progress</span>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="project-uav.html">UA-MM-fusion UAV detection</a></h3>
-          <p class="card-desc">I built data pipelines for two UAV detection datasets; the uncertainty-aware fusion model is still in progress.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Multimodal fusion</span><span class="tag">SQLite</span><span class="tag">YOLO</span></div>
-          <div class="card-links"><a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a></div>
-        </div>
-      </article>
-
       <article class="card project-card reveal" data-categories="data sport">
         <a class="card-thumb" href="project-knltb.html" aria-label="Open project page: intensitydata (KNLTB)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -234,7 +255,7 @@
     <path d="M330,170 C370,225 370,225 330,280" fill="none" stroke="#ccff00" stroke-width="5"/>
     <path d="M470,170 C430,225 430,225 470,280" fill="none" stroke="#ccff00" stroke-width="5"/>
   </g>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">05</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">06</text>
 </svg>
         </a>
         <div class="card-body">
@@ -244,7 +265,6 @@
           <div class="card-links"><span class="card-note">Data flow and validation figures</span></div>
         </div>
       </article>
-
       <article class="card project-card reveal" data-categories="sport data">
         <a class="card-thumb" href="project-bmx.html" aria-label="Open project page: BMX frontflip analysis (USPC)">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
@@ -265,7 +285,7 @@
     <path d="M376,200 L396,172 L424,200 M396,172 L404,200 M396,172 L390,162"/>
   </g>
   <circle cx="600" cy="320" r="9" fill="#f2f2f5"/>
-  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">06</text>
+  <text x="748" y="412" font-family="monospace" font-size="40" fill="#3a3a46" text-anchor="end">07</text>
 </svg>
         </a>
         <div class="card-body">

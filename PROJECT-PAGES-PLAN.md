@@ -1,6 +1,6 @@
 # Project detail pages: content plan of approach
 
-Goal: fill the six `project-<slug>.html` pages with real, paper-like write-ups.
+Goal: fill the seven `project-<slug>.html` pages with real, paper-like write-ups.
 This file is the plan of approach per project: where the facts come from, what
 goes in each section, and which figures to use at each step. Repo rules live in
 `AGENTS.md`; the site plan lives in `PLAN.md`.

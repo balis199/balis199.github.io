@@ -21,8 +21,8 @@ and conventions live in `AGENTS.md`; this file tracks content and plan.
 ```
 Portfolio/
 ├── index.html            landing: hero (canvas + typing tagline), selected work, quick facts
-├── projects.html         filterable grid of 6 project cards, each links to its detail page
-├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm),
+├── projects.html         filterable grid of 7 project cards, each links to its detail page
+├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm, trax),
 │                         paper-like write-ups with figures (see PROJECT-PAGES-PLAN.md)
 ├── about.html            bio, experience timeline, education, skills
 ├── hobbies.html          surfing/coaching + running: photo slots (assets/img/hobby-*.jpg),
@@ -50,7 +50,7 @@ Portfolio/
   architecture and human movement science, AI/automation engineer at
   FORWARD.one, surf coach in Scheveningen, Zandvoort and the Rotterdam
   wavepool)
-- Projects (6, each: description, tech tags, links, thumbnail, detail page):
+- Projects (7, each: description, tech tags, links, thumbnail, detail page):
   1. UA-MM-fusion UAV detection (MSc thesis) - uncertainty-aware multimodal
      fusion for UAV detection with RGB, radar, lidar and sound
   2. Bachelor thesis: 3D motion analysis of surfing - validating Xsens MVN IMU
@@ -63,6 +63,8 @@ Portfolio/
   5. Applied machine learning - group project, finetuned ResNet models
   6. Agent-based modeling - Schelling + Epstein & Axtell style football riot
      model with a logit decision game
+  7. TRAX freelance project - scoring candidate cue times from surf-session data,
+     with offline evaluation and a review workflow
 - Experience timeline (ordered by end date, current roles on top):
   independent surf coach (ZZP), AI/automation engineer at FORWARD.one,
   Python developer internship at KNLTB, teaching assistant (THUAS, MATLAB to
